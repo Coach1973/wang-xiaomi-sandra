@@ -1,0 +1,1253 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<script>(function(w){var own=Object.prototype.hasOwnProperty;function make(){var m=new Map();var api={getItem:function(k){k=String(k);return m.has(k)?m.get(k):null},setItem:function(k,v){m.set(String(k),String(v))},removeItem:function(k){m['delete'](String(k))},clear:function(){m.clear()},key:function(i){var a=Array.from(m.keys());i=Number(i)>>>0;return i<a.length?a[i]:null}};function mine(p){return typeof p==='string'&&!own.call(api,p)&&p!=='length'&&!(p in Object.prototype)}return new Proxy({},{get:function(o,p){if(p==='length')return m.size;if(typeof p==='string'&&own.call(api,p))return api[p];if(mine(p)&&m.has(p))return m.get(p);return Reflect.get(o,p)},set:function(o,p,v){if(typeof p==='string'){m.set(p,String(v));return true}return Reflect.set(o,p,v)},has:function(o,p){return mine(p)&&m.has(p)||typeof p==='string'&&own.call(api,p)||p==='length'||p in o},deleteProperty:function(o,p){if(mine(p))m['delete'](p);else if(typeof p!=='string')delete o[p];return true},ownKeys:function(o){return Array.from(m.keys()).concat(Reflect.ownKeys(o))},getOwnPropertyDescriptor:function(o,p){if(mine(p)&&m.has(p))return{value:m.get(p),writable:true,enumerable:true,configurable:true};return Reflect.getOwnPropertyDescriptor(o,p)},defineProperty:function(o,p,d){if(typeof p!=='string')return Reflect.defineProperty(o,p,d);if('get' in d||'set' in d||d.configurable===false)return false;m.set(p,String(d.value));return true},preventExtensions:function(){return false}})}['localStorage','sessionStorage'].forEach(function(n){try{var s=w[n];s.length;return}catch(e){}try{var v=make();Object.defineProperty(w,n,{configurable:true,enumerable:true,get:function(){return v}})}catch(e){}});try{var c=document.currentScript;if(c&&c.parentNode)c.parentNode.removeChild(c)}catch(e){}})(window);</script><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>王小咪 Sandra｜台南 AI 實體小聚主辦人・AI 實作者</title>
+<meta name="description" content="王小咪（Sandra），台南 AI 實體小聚主辦人、Mii Lab 創辦人。14 年品牌行銷 PM，非工程背景，自學 AI 做出 50+ 件能動的作品。">
+<meta property="og:title" content="王小咪 Sandra｜在台南，帶大家把 AI 用起來">
+<meta property="og:description" content="台南 AI 實體小聚主辦人・AI 實作者・連鎖餐飲企業 PM。">
+<meta property="og:image" content="images/sandra-portrait.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;1,500&family=IBM+Plex+Mono:wght@500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --paper:#FBF6EC; --paper2:#F4ECDC; --grid:#EADFC9; --ink:#1F1C18; --ink2:#4A443B;
+  --forest:#1E4A3A; --forest2:#2C6650; --berry:#B23A5A; --gold:#C9962E; --line:#D9CCB2;
+  --serif:"Noto Serif TC","EB Garamond",serif; --sans:"Noto Sans TC",sans-serif;
+  --latin:"EB Garamond","Noto Serif TC",serif; --mono:"IBM Plex Mono","Noto Sans TC",monospace;
+  --hd:84px; --r:18px; --max:1240px;
+}
+*{box-sizing:border-box}
+html{font-size:20px;scroll-padding-top:var(--hd)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:1.1rem;line-height:1.75;
+  word-break:keep-all;line-break:strict;overflow-wrap:break-word;overflow-x:clip;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:40px 40px;background-attachment:fixed}
+.nw{white-space:nowrap}
+h1,h2,h3,p,li{text-wrap:pretty}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--berry);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.grid,.cols,.bento,.strip,.tl-item,.works,.vids,.cal-wrap,.inv{min-width:0}
+.grid>*,.cols>*,.bento>*,.works>*,.vids>*{min-width:0}
+
+/* ---------- header ---------- */
+.hd{position:sticky;top:0;z-index:50;height:var(--hd);background:rgba(251,246,236,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font-family:var(--serif);font-weight:900;font-size:1.5rem;text-decoration:none;letter-spacing:.04em;display:flex;align-items:baseline;gap:10px}
+.brand em{font-family:var(--latin);font-style:italic;font-weight:500;color:var(--berry);font-size:1.2rem;letter-spacing:0}
+.nav{display:flex;gap:4px;align-items:center}
+.nav a{text-decoration:none;font-size:1rem;padding:8px 12px;border-radius:999px;font-weight:500}
+.nav a:hover{background:var(--paper2)}
+.nav a.cta{background:var(--forest);color:#fff;margin-left:8px}
+.nav a.cta:hover{background:var(--forest2)}
+.burger{display:none;width:52px;height:52px;border:1px solid var(--ink);background:transparent;border-radius:12px;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:6px}
+.burger span{width:24px;height:2px;background:var(--ink);transition:transform .2s}
+@media (max-width:1180px){
+  .burger{display:flex}
+  .nav{position:fixed;left:0;right:0;top:var(--hd);flex-direction:column;align-items:stretch;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 24px 24px;gap:2px;transform:translateY(-8px);opacity:0;visibility:hidden;pointer-events:none;transition:.2s}
+  .nav.open{transform:none;opacity:1;visibility:visible;pointer-events:auto}
+  .nav a{padding:12px 8px;border-radius:10px}
+  .nav a.cta{margin:8px 0 0;text-align:center}
+  .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+}
+
+/* ---------- common ---------- */
+section{position:relative}
+.sec{padding:120px 0}
+.label{font-family:var(--mono);font-size:1rem;letter-spacing:.06em;color:var(--berry);display:inline-flex;align-items:center;gap:10px}
+.label::before{content:"";width:28px;height:2px;background:currentColor}
+.h2{font-family:var(--serif);font-weight:900;font-size:clamp(2rem,4.2vw,3.3rem);line-height:1.25;margin:14px 0 18px;letter-spacing:.01em}
+.lead{color:var(--ink2);max-width:40em;margin:0}
+html.js .rise{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(28px);transition:opacity .7s,clip-path .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+html.js .rise.in{opacity:1;clip-path:inset(0 0 -20% 0);transform:none}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:700;font-size:1rem;border:1.5px solid var(--ink);transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:var(--forest);border-color:var(--forest);color:#fff}
+.btn.ghost{background:rgba(255,255,255,.6)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:1rem;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:#fff}
+figure{margin:0}
+figcaption{font-size:1rem;color:var(--ink2);margin-top:10px}
+.ph{background:var(--c,#ddd);overflow:hidden;border-radius:var(--r)}
+.ph img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.ph img.ok{opacity:1}
+
+/* ---------- intro (viewfinder) ---------- */
+#intro{position:fixed;inset:0;z-index:200;background:var(--paper);display:none;align-items:center;justify-content:center;animation:introUp .6s cubic-bezier(.645,.045,.355,1) 2.3s forwards}
+html.play-intro #intro{display:flex}
+#intro .vf{position:relative;width:min(70vw,620px);aspect-ratio:3/2;animation:vfIn .5s ease-out both}
+#intro .vf i{position:absolute;width:48px;height:48px;border:3px solid var(--forest)}
+#intro .vf i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}
+#intro .vf i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
+#intro .vf i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}
+#intro .vf i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
+#intro .vf b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--serif);font-weight:900;font-size:clamp(2.6rem,7vw,4.6rem);animation:focus 1s cubic-bezier(.16,1,.3,1) .35s both}
+#intro .vf b small{font-family:var(--latin);font-style:italic;font-weight:500;color:var(--berry);font-size:.5em}
+#intro .ring{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px;border:2px solid var(--berry);border-radius:50%;animation:lock .9s ease-out 1.3s both;opacity:0}
+#intro .flash{position:absolute;inset:0;background:#fff;opacity:0;animation:flash .35s 1.9s}
+#intro .skip{position:absolute;right:24px;bottom:24px;font:inherit;font-size:1rem;padding:10px 18px;border-radius:999px;border:1px solid var(--ink);background:#fff;cursor:pointer}
+@keyframes vfIn{from{transform:scale(1.15);opacity:0}}
+@keyframes focus{from{transform:scale(1.1);filter:blur(22px);opacity:.2}}
+@keyframes lock{0%{transform:scale(.55);opacity:1}100%{transform:scale(3.8);opacity:0}}
+@keyframes flash{50%{opacity:.16}}
+@keyframes introUp{to{transform:translateY(-100%);visibility:hidden}}
+
+/* ---------- hero ---------- */
+.hero{padding:56px 0 90px;overflow:hidden}
+#fxField{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(4rem,9vw,7.4rem);line-height:1;margin:22px 0 6px;letter-spacing:.02em}
+.hero .en{display:block;font-family:var(--latin);font-style:italic;font-weight:500;font-size:clamp(1.8rem,3.4vw,3rem);line-height:1.1;color:var(--berry);letter-spacing:0;margin-top:14px}
+.tagline{font-family:var(--serif);font-weight:600;font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.45;margin:22px 0 18px;position:relative;color:var(--forest);min-height:1.45em}
+.tagline .cur{position:absolute;left:var(--cx,0);top:var(--cy,0);width:3px;height:1.2em;background:var(--berry);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.titles{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px;padding:0;list-style:none}
+.titles li{font-size:1rem;font-weight:500;padding:8px 16px;border-radius:10px;background:#fff;border:1px solid var(--line)}
+.titles li:first-child{background:var(--forest);border-color:var(--forest);color:#fff}
+.hero .intro-p{color:var(--ink2);margin:0 0 28px;max-width:30em}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.specimen{position:relative;justify-self:center;width:min(100%,440px)}
+.specimen .ph{aspect-ratio:3/4;border-radius:24px;border:10px solid #fff;box-shadow:0 30px 60px -30px rgba(31,28,24,.45);transform:rotate(1.6deg)}
+.specimen .ph img{object-position:50% 20%}
+.specimen .tag{white-space:nowrap;position:absolute;left:-26px;bottom:44px;background:var(--berry);color:#fff;font-family:var(--mono);font-size:1rem;padding:10px 16px;border-radius:8px;box-shadow:0 10px 24px -10px rgba(0,0,0,.4)}
+.specimen figcaption{text-align:center}
+
+/* ---------- shrink band ---------- */
+.band{height:150vh}
+.band .stick{position:sticky;top:var(--hd);height:calc(100vh - var(--hd));display:flex;align-items:center;justify-content:center;overflow:hidden}
+.band figure{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform}
+.band .ph{position:absolute;inset:0;border-radius:var(--br,0)}
+.band .cap{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);background:rgba(31,28,24,.72);color:#fff;padding:10px 20px;border-radius:999px;font-size:1rem;z-index:2;white-space:nowrap}
+
+/* ---------- numbers (spreadsheet) ---------- */
+.sheet{margin-top:44px;background:#fff;border:1px solid #CFC3AA;border-radius:16px;overflow:hidden;box-shadow:0 24px 50px -36px rgba(31,28,24,.5)}
+.fbar{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid #E6DCC8;font-family:var(--mono);font-size:1rem;color:var(--ink2);background:#FDFBF6;overflow:hidden;white-space:nowrap}
+.fbar b{color:var(--forest);font-weight:500;border:1px solid #DDD2BC;border-radius:6px;padding:0 10px}
+.fbar>span{overflow:hidden;text-overflow:ellipsis}
+.cells{display:grid;grid-template-columns:56px repeat(4,1fr)}
+.cells .colh,.cells .rowh{background:#F5F0E5;font-family:var(--mono);font-size:1rem;color:#8A7F6C;text-align:center;padding:6px 0;border-right:1px solid #E6DCC8;border-bottom:1px solid #E6DCC8}
+.cells .rowh{display:flex;align-items:center;justify-content:center}
+.cell{padding:28px 26px 26px;border-right:1px solid #EEE6D6;border-bottom:1px solid #EEE6D6;position:relative;cursor:default;transition:background .2s}
+.cell:hover{background:#FBF7EE;box-shadow:inset 0 0 0 2px var(--forest)}
+.cell .big{font-family:var(--latin);font-weight:500;font-size:clamp(3rem,5vw,4.4rem);line-height:1;color:var(--forest);display:flex;align-items:flex-end;gap:2px}
+.cell .big .u{font-family:var(--serif);font-size:max(20px,.36em);color:var(--ink);margin:0 0 .35em 8px}
+.cell .big .plus{color:var(--berry)}
+.cell p{margin:12px 0 0;font-size:1rem;color:var(--ink2);line-height:1.6}
+.stat-digit{display:inline-block;height:1em;overflow:hidden;line-height:1}
+.stat-digit .reel{display:flex;flex-direction:column;transform:translateY(calc(var(--end)*-1em));transition:transform 1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--stat)*70ms + var(--pos)*45ms)}
+.stat-digit .reel span{height:1em;display:block}
+[data-motion="ready"] .reel{transform:translateY(0);transition:none}
+.cells2{display:grid;grid-template-columns:56px repeat(3,1fr)}
+.cell.s2 .big{font-size:2.4rem}
+
+/* ---------- career ---------- */
+.strip{display:grid;grid-template-columns:9fr 16fr;align-items:start;gap:24px;margin:48px 0 56px}
+.strip .ph{aspect-ratio:4/3}
+.strip figure:first-child .ph{aspect-ratio:3/4}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--ink)}
+.col{padding:26px 22px 10px;border-right:1px solid var(--line)}
+.col:last-child{border-right:0}
+.col h3{font-family:var(--mono);font-weight:500;font-size:1rem;color:var(--berry);margin:0 0 14px;letter-spacing:.04em}
+.col ul{list-style:none;margin:0;padding:0}
+.col li{margin:0 0 18px;font-size:1rem;line-height:1.65}
+.col li b{display:block;font-family:var(--serif);font-size:1.15rem;color:var(--ink);margin-bottom:2px}
+.col li .yr{font-family:var(--mono);color:var(--forest);font-size:1rem}
+.marq{margin-top:56px;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq .track{display:flex;width:max-content;gap:0;animation:mq 36s linear infinite;animation-play-state:paused}
+.marq.run .track{animation-play-state:running}
+.marq:hover .track{animation-play-state:paused}
+.marq .track>span{font-family:var(--serif);font-weight:600;font-size:1.3rem;padding:0 22px;white-space:nowrap;display:inline-flex;align-items:center;gap:22px}
+.marq .track>span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--berry)}
+.marq .track>span.k{color:var(--forest)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- expertise bento ---------- */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:auto auto;gap:20px;margin-top:48px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.card .ph{border-radius:0;aspect-ratio:16/10}
+.card .body{padding:20px 22px 24px}
+.card h3{font-family:var(--serif);font-weight:900;font-size:1.35rem;margin:0 0 8px;line-height:1.4}
+.card p{margin:0;font-size:1rem;color:var(--ink2);line-height:1.7}
+.card.big{grid-column:span 4;display:grid;grid-template-columns:1.5fr 1fr}
+.card.big .body{padding:36px 36px;display:flex;flex-direction:column;justify-content:center}
+.card.big h3{font-size:2rem}
+.hot{position:relative;aspect-ratio:4/3;background:#7a6f6f;overflow:hidden}
+.hot img{width:100%;height:100%;object-fit:cover}
+.hot .dot{position:absolute;width:44px;height:44px;margin:-22px;border-radius:50%;border:0;background:rgba(178,58,90,.92);color:#fff;font:700 1rem var(--mono);cursor:pointer;box-shadow:0 0 0 6px rgba(255,255,255,.55);z-index:2}
+.hot .dot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #fff;animation:pulse 2.4s infinite}
+.hot .dot[aria-pressed="true"]{background:var(--forest)}
+@keyframes pulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.8);opacity:0}}
+.hot .laser{position:absolute;height:2px;background:linear-gradient(90deg,#fff,var(--gold));transform-origin:left center;transform:scaleX(0);transition:transform .35s cubic-bezier(.16,1,.3,1);z-index:1;pointer-events:none}
+.hot .laser.on{transform:scaleX(1)}
+.hot .tip{position:absolute;width:min(320px,70%);background:rgba(255,253,248,.88);backdrop-filter:blur(10px);border-radius:14px;padding:14px 18px;font-size:1rem;line-height:1.6;box-shadow:0 18px 40px -18px rgba(0,0,0,.5);opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none;z-index:3}
+.hot .tip.on{opacity:1;transform:none}
+.hot .tip b{display:block;font-family:var(--serif);color:var(--forest)}
+.prods{display:grid;grid-template-columns:repeat(4,1fr);align-items:start;gap:20px;margin-top:20px}
+.prod{border-top:2px solid var(--forest);padding:16px 4px 0}
+.prod b{font-family:var(--serif);font-size:1.15rem;display:block}
+.prod>span{font-size:1rem;color:var(--ink2);line-height:1.6;display:block}
+.prod a{font-size:1rem;font-weight:700;color:var(--berry);text-decoration:none}
+
+/* ---------- method ---------- */
+.method{background:var(--paper2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-top:40px}
+.wheel{position:relative;max-width:520px;width:100%;justify-self:center}
+.wheel svg{width:100%;height:auto;overflow:visible}
+.wheel path.seg{fill:#fff;stroke:var(--paper2);stroke-width:6;cursor:pointer;transition:fill .3s}
+.wheel path.seg.on{fill:var(--forest)}
+.wheel text{font-family:var(--serif);font-weight:900;font-size:30px;fill:var(--ink);pointer-events:none;transition:fill .3s}
+.wheel text.n{font-family:var(--mono);font-weight:500;font-size:22px;fill:var(--berry)}
+.wheel text.on{fill:#fff}
+.wheel .center{font-family:var(--latin);font-style:italic;font-size:30px;fill:var(--forest)}
+.mcard{background:#fff;border-radius:var(--r);padding:32px 34px;border:1px solid var(--line);min-height:240px;position:relative;overflow:hidden}
+.mcard .k{font-family:var(--mono);color:var(--berry);font-size:1rem}
+.mcard h3{font-family:var(--serif);font-weight:900;font-size:2rem;margin:4px 0 10px}
+.mcard p{margin:0;color:var(--ink2)}
+.mcard .prog{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--berry);transform-origin:left;animation:prog 4s linear}
+.mcard .prog.stop{animation:none;transform:scaleX(0)}
+@keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.msteps{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.msteps button{font:inherit;font-size:1rem;padding:8px 16px;border-radius:999px;border:1px solid var(--ink);background:transparent;cursor:pointer}
+.msteps button[aria-selected="true"]{background:var(--ink);color:#fff}
+.tools{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;margin-top:80px;align-items:center}
+.morph{position:relative;aspect-ratio:1;max-width:420px;width:100%;background:var(--ink);border-radius:24px;justify-self:center;overflow:hidden}
+.morph canvas{position:absolute;inset:0;width:100%;height:100%}
+.morph .cap{position:absolute;left:18px;bottom:14px;color:#E8DCC2;font-family:var(--mono);font-size:1rem}
+.tlist{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.tlist li{padding:18px 22px;border-radius:14px;background:#fff;border:1px solid var(--line);cursor:default;transition:.2s}
+.tlist li:hover,.tlist li:focus-within,.tlist li.on{border-color:var(--forest);box-shadow:inset 4px 0 0 var(--forest)}
+.tlist b{font-family:var(--serif);font-size:1.2rem;display:block}
+.tlist li>span{font-size:1rem;color:var(--ink2);line-height:1.6;display:block}
+
+/* ---------- journey ---------- */
+.stairs{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:end;margin-top:44px}
+.stairs .ph{aspect-ratio:4/3}
+.steps{list-style:none;margin:0;padding:0;display:flex;align-items:flex-end;gap:8px;height:430px}
+.steps li{flex:1;font-size:1.2rem;height:calc(var(--h) * 1%);background:var(--forest);opacity:calc(.35 + var(--i)*.13);border-radius:10px 10px 0 0;color:#fff;padding:14px 10px;position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+.steps li .no{font-family:var(--mono);font-size:1rem}
+.steps li b{font-family:var(--serif);font-size:1rem;line-height:1.45;margin-top:6px}
+.stepcap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px;align-items:start;margin-top:36px}
+.stepcap>span{font-size:1rem;color:var(--ink2);line-height:1.5}
+.stepcap i{font-style:normal;font-family:var(--mono);color:var(--berry);margin-right:6px}
+.stepcap b{display:block;font-family:var(--serif);color:var(--ink);font-size:1rem;margin-bottom:4px}
+.tl{position:relative;margin-top:96px;padding-left:0}
+.tl::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--line);transform:translateX(-1px)}
+.tl-item{display:grid;grid-template-columns:1fr 1fr;gap:72px;margin-bottom:56px;position:relative;align-items:center}
+.tl-item::before{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;background:var(--paper);border:3px solid var(--berry);border-radius:50%}
+.tl-item .when{font-family:var(--mono);color:var(--berry);font-size:1rem}
+.tl-item h3{font-family:var(--serif);font-weight:900;font-size:1.5rem;margin:4px 0 8px;line-height:1.4}
+.tl-item p{margin:0;color:var(--ink2);font-size:1rem}
+.tl-item:nth-child(odd) .txt{text-align:right}
+.tl-item:nth-child(even) .txt{order:2}
+.tl-item .ph{aspect-ratio:4/3}
+.tl-item .ph.tall{aspect-ratio:4/5;max-width:340px}
+.tl-item:nth-child(odd) .ph.tall{justify-self:start}
+.tl-item:nth-child(even) .ph.tall{justify-self:end}
+.tl-item .mini{background:#fff;border:1px dashed var(--line);border-radius:var(--r);padding:22px 24px;font-size:1rem;color:var(--ink2)}
+.quote{margin:80px auto 0;max-width:980px;text-align:center}
+.quote p{font-family:var(--serif);font-weight:900;font-size:clamp(1.8rem,3.6vw,2.8rem);line-height:1.5;margin:0;color:var(--forest)}
+.quote p::before{content:"「";color:var(--berry)}
+.quote p::after{content:"」";color:var(--berry)}
+.quote cite{display:block;margin-top:18px;font-style:normal;font-family:var(--latin);font-size:1.2rem;color:var(--ink2)}
+
+/* ---------- works ---------- */
+.ftags{display:flex;flex-wrap:wrap;gap:10px;margin:36px 0 28px;align-items:center}
+.ftags button{font:inherit;font-size:1rem;padding:8px 18px;border-radius:999px;border:1px solid var(--ink);background:#fff;cursor:pointer;min-height:48px}
+.ftags button[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#fff}
+.ftags button small{font-family:var(--mono);font-size:1rem;opacity:.7;margin-left:6px}
+.ftags .share{margin-left:auto;border-style:dashed}
+.works{columns:3 300px;column-gap:20px}
+.work{break-inside:avoid;margin:0 0 20px;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:block;text-decoration:none;transition:transform .2s}
+.work:hover{transform:translateY(-3px)}
+.work .ph{border-radius:0}
+.work .meta{padding:16px 20px 18px}
+.work b{font-family:var(--serif);font-size:1.15rem;display:block;line-height:1.45}
+.work .meta>span{font-size:1rem;color:var(--ink2);display:block}
+.work[hidden]{display:none}
+.note{font-size:1rem;color:var(--ink2);margin-top:10px}
+
+/* ---------- videos ---------- */
+.vids{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:40px;position:relative}
+.vc{all:unset;box-sizing:border-box;display:block;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.vc .frame{position:relative;aspect-ratio:16/9;background:#222}
+.vc .frame img{width:100%;height:100%;object-fit:cover}
+.vc .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vc .play{position:absolute;left:18px;bottom:16px;width:64px;height:64px;border-radius:50%;background:var(--berry);display:grid;place-items:center}
+.vc .play::before{content:"";border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.vc.on .play{display:none}
+.vc .meta{padding:16px 22px 20px}
+.vc .meta>span{font-family:var(--mono);font-size:1rem;color:var(--berry)}
+.vc .meta b{display:block;font-family:var(--serif);font-size:1.2rem;line-height:1.5}
+.vc:focus-visible{outline:3px solid var(--berry)}
+.vfollow{position:absolute;left:0;top:0;width:110px;height:110px;margin:-55px;border-radius:50%;background:rgba(178,58,90,.92);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1rem;pointer-events:none;transform:scale(0);transition:transform .3s cubic-bezier(.34,1.56,.64,1);z-index:5}
+.vfollow.on{transform:scale(1)}
+.daily{margin-top:28px;display:flex;gap:24px;align-items:center;background:var(--forest);color:#fff;border-radius:var(--r);padding:26px 30px;text-decoration:none;flex-wrap:wrap}
+.daily .k{font-family:var(--mono);font-size:1rem;color:#F1C27D}
+.daily b{font-family:var(--serif);font-size:1.35rem;display:block;line-height:1.45}
+.daily div>span{font-size:1rem;opacity:.9}
+.daily .arr{margin-left:auto;font-weight:700;font-size:1rem;border:1px solid #fff;border-radius:999px;padding:10px 20px}
+
+/* ---------- meet ---------- */
+.mgrid2{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px;align-items:start}
+.cal{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 18px}
+.cal .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal .top b{font-family:var(--serif);font-size:1.3rem}
+.cal .top button{font:inherit;font-size:1.2rem;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--paper);cursor:pointer}
+.cal .dow,.cal .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.mgrid2>*,.inv>*,.cgrid>*,.mgrid>*,.tools>*,.stairs>*{min-width:0}
+.cal .dow span{font-family:var(--mono);font-size:1rem;color:#8A7F6C}
+.cal .days button{font:inherit;font-size:1rem;aspect-ratio:1;padding:0;min-width:0;border:0;background:transparent;border-radius:12px;position:relative;cursor:default;color:var(--ink2)}
+.cal .days button.ev{background:var(--paper2);color:var(--ink);font-weight:700;cursor:pointer}
+.cal .days button.ev::after{content:"";position:absolute;left:50%;bottom:6px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--berry)}
+.cal .days button.today{box-shadow:inset 0 0 0 2px var(--forest)}
+.cal .days button.sel{background:var(--forest);color:#fff}
+.cal .out{min-height:3.4em;margin-top:10px;font-size:1rem;border-top:1px dashed var(--line);padding-top:12px}
+.cal .out a{color:var(--berry);font-weight:700}
+.evs{list-style:none;margin:0;padding:0}
+.evs li{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:16px 4px;border-bottom:1px solid var(--line)}
+.evs .d{font-family:var(--mono);font-size:1rem;color:var(--forest);min-width:7.2em}
+.evs b{font-family:var(--serif);font-size:1.1rem;display:block;line-height:1.45}
+.evs small{font-size:1rem;color:var(--ink2)}
+.evs .st{display:inline-flex;align-items:center;gap:6px;font-size:1rem;font-weight:700;color:var(--berry);white-space:nowrap}
+.evs li.past{opacity:.6}
+.evs li.past .st{color:var(--ink2)}
+.ul-i{width:var(--ul-size,24px);height:var(--ul-size,24px);stroke-width:var(--ul-stroke,1.8);overflow:visible;fill:none;stroke:currentColor}
+.ul-i *{transform-box:view-box;transform-origin:12px 12px}
+.ul-live .r{animation:ulring calc(1.6s / var(--ul-speed,1)) ease-out infinite;animation-play-state:var(--ul-play,running)}
+.ul-check path{stroke-dasharray:24;stroke-dashoffset:24;animation:ulcheck calc(.8s / var(--ul-speed,1)) ease forwards}
+@keyframes ulring{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.2);opacity:0}}
+@keyframes ulcheck{to{stroke-dashoffset:0}}
+.voices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+.voice{background:#fff;border-radius:var(--r);padding:22px 24px;border:1px solid var(--line);position:relative}
+.voice p{font-family:var(--serif);font-weight:600;font-size:1.15rem;margin:0 0 10px;line-height:1.6}
+.voice small{font-size:1rem;color:var(--ink2)}
+
+/* ---------- invite ---------- */
+.inv{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;margin-top:40px;align-items:start}
+.inv .ph{aspect-ratio:3/4;position:sticky;top:calc(var(--hd) + 24px)}
+.whos{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.whos button{font:inherit;font-size:1rem;min-height:48px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--forest);background:#fff;color:var(--forest);cursor:pointer;font-weight:500}
+.whos button[aria-pressed="true"]{background:var(--forest);color:#fff}
+.whores{font-size:1rem;color:var(--ink2);min-height:1.8em;margin-bottom:14px}
+.offers{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.offer{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:.25s}
+.offer .t{font-family:var(--mono);font-size:1rem;color:var(--berry)}
+.offer b{font-family:var(--serif);font-size:1.15rem;display:block;line-height:1.45}
+.offer>span{font-size:1rem;color:var(--ink2);display:block;line-height:1.6}
+.offer.hit{border-color:var(--forest);box-shadow:0 0 0 2px var(--forest);transform:scale(1.02)}
+.offer.dim{opacity:.35}
+
+/* ---------- contact (dark) ---------- */
+.contact{background:var(--forest);color:#F7F1E4;overflow:hidden}
+.contact canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.55}
+.contact .wrap{position:relative;z-index:1}
+.contact .label{color:#F1C27D}
+.contact .lead{color:#E3DCCB}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:40px}
+.clist{list-style:none;margin:0;padding:0}
+.clist li{border-bottom:1px solid rgba(255,255,255,.2)}
+.clist a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 4px;text-decoration:none;font-size:1.1rem}
+.clist a small{font-family:var(--mono);font-size:1rem;color:#CFE0D4}
+.clist a:hover{color:#F1C27D}
+.asks h3{font-family:var(--serif);font-size:1.35rem;margin:0 0 14px}
+.ask{display:flex;gap:8px;margin-bottom:12px}
+.ask a{flex:1;min-height:74px;display:flex;align-items:center;padding:12px 18px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);text-decoration:none;font-size:1rem;line-height:1.55}
+.ask a:hover{background:rgba(255,255,255,.18)}
+.ask button{font:inherit;font-size:1rem;width:84px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;cursor:pointer}
+.asks .hint{font-size:1rem;color:#CFE0D4;margin-top:6px}
+.asks textarea{width:100%;font:inherit;font-size:1rem;margin-top:8px}
+
+/* ---------- footer ---------- */
+.ft{background:#16352A;color:#EDE6D6;padding:48px 0 56px;font-size:1rem}
+.ft .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
+.ft ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 28px}
+.ft a{color:#F7F1E4}
+.ft .me{font-family:var(--latin);font-style:italic;font-size:1.2rem}
+
+/* ---------- floating ---------- */
+.dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:12px}
+.dots a{position:relative;display:block;width:8px;height:8px;border-radius:8px;background:#BDB09A;transition:height .25s,background .25s}
+.dots a.on{height:22px;background:var(--berry)}
+.dots a>span{position:absolute;right:20px;top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--ink);color:#fff;font-size:1rem;padding:4px 12px;border-radius:8px;opacity:0;pointer-events:none;transition:.2s}
+.dots a:hover>span,.dots a:focus-visible>span{opacity:1}
+@media (max-width:900px){.dots{display:none}}
+.totop{position:fixed;right:22px;bottom:104px;z-index:41;font:inherit;font-size:1rem;padding:10px 16px;border-radius:999px;background:#fff;border:1px solid var(--ink);cursor:pointer;opacity:0;pointer-events:none;transition:.25s}
+.totop.on{opacity:1;pointer-events:auto}
+.breath{position:fixed;right:22px;bottom:24px;z-index:42;width:64px;height:64px;border-radius:50%;background:var(--berry);color:#fff;display:grid;place-items:center;text-decoration:none;animation:ring 2.2s infinite}
+.breath svg{width:28px;height:28px}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(178,58,90,.75)}70%{box-shadow:0 0 0 22px rgba(178,58,90,0)}100%{box-shadow:0 0 0 0 rgba(178,58,90,0)}}
+.breath-tip{position:fixed;right:98px;bottom:30px;z-index:42;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-size:1rem;box-shadow:0 12px 30px -16px rgba(0,0,0,.4);transform:translateX(20px);opacity:0;transition:.35s;pointer-events:none}
+.breath-tip.on{transform:none;opacity:1}
+.pres{position:fixed;left:22px;bottom:24px;z-index:41;display:flex;gap:8px}
+.pres button{font:inherit;font-size:1rem;min-width:52px;height:52px;border-radius:12px;border:1px solid var(--ink);background:rgba(255,255,255,.9);cursor:pointer;padding:0 12px}
+#curtain{position:fixed;inset:0;z-index:150;background:var(--forest);transform:translateY(100%);pointer-events:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .hero .wrap{grid-template-columns:1fr;gap:44px}
+  .specimen{width:min(100%,380px)}
+  .cols{grid-template-columns:1fr 1fr}
+  .col:nth-child(2){border-right:0}
+  .col{border-bottom:1px solid var(--line)}
+  .card.big{grid-template-columns:1fr}
+  .bento{grid-template-columns:1fr 1fr}
+  .card.big{grid-column:span 2}
+  .prods{grid-template-columns:1fr 1fr}
+  .mgrid,.tools,.mgrid2,.inv,.cgrid,.stairs{grid-template-columns:1fr}
+  .inv .ph{position:relative;top:0;max-width:420px}
+  .voices{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  :root{--hd:72px;--r:16px}
+  .wrap{padding:0 20px}
+  .sec{padding:84px 0}
+  .brand{font-size:1.3rem}
+  .brand em{display:none}
+  .cells{grid-template-columns:1fr 1fr}
+  .cells .colh,.cells .rowh,.cells2 .rowh{display:none!important}
+  .cells2{grid-template-columns:1fr}
+  .cell{padding:20px 16px}
+  .strip{grid-template-columns:1fr}
+  .cols{grid-template-columns:1fr}
+  .col{border-right:0}
+  .bento{grid-template-columns:1fr}
+  .card.big{grid-column:auto}
+  .card.big .body{padding:24px 22px}
+  .prods{grid-template-columns:1fr}
+  .steps{height:360px;gap:4px}
+  .steps li{padding:10px 4px}
+  .steps li b{display:none}
+  .stepcap{grid-template-columns:1fr}
+  .tl::before{left:9px}
+  .tl-item{grid-template-columns:1fr;gap:18px;padding-left:40px}
+  .tl-item::before{left:9px;top:12px}
+  .tl-item:nth-child(odd) .txt{text-align:left}
+  .tl-item:nth-child(even) .txt{order:0}
+  .tl-item .ph.tall{justify-self:start!important}
+  .vids{grid-template-columns:1fr}
+  .voices{grid-template-columns:1fr}
+  .offers{grid-template-columns:1fr}
+  .evs li{grid-template-columns:1fr;gap:4px}
+  .hot .tip{left:12px!important;right:12px;bottom:12px;top:auto!important;width:auto}
+  .hot .laser{display:none}
+  .pres{display:none}
+  .specimen .tag{left:-8px}
+  .band{height:130vh}
+  .ftags .share{margin-left:0}
+}
+@media (max-width:560px){
+  body{word-break:normal;overflow-wrap:anywhere}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  html.js .rise{opacity:1;clip-path:none;transform:none}
+  #intro{display:none!important}
+}
+</style>
+<script>document.documentElement.classList.add('js');try{if(!sessionStorage.getItem('wxmIntro')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('play-intro');sessionStorage.setItem('wxmIntro','1')}}catch(e){}</script>
+</head>
+<body>
+<div id="intro" aria-hidden="true">
+  <div class="vf"><i></i><i></i><i></i><i></i><b>王小咪<small>Sandra · Mii Lab</small></b><span class="ring"></span><span class="flash"></span></div>
+  <button class="skip" type="button" tabindex="-1">跳過</button>
+</div>
+<div id="curtain" aria-hidden="true"></div>
+
+<header class="hd">
+  <div class="wrap">
+    <a class="brand" id="brandTop" href="#">王小咪<em>Sandra</em></a>
+    <button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="主要選單">
+      <a href="#numbers">數字</a>
+      <a href="#career">經歷</a>
+      <a href="#expertise">專長</a>
+      <a href="#method">方法</a>
+      <a href="#journey">一路走來</a>
+      <a href="#works">作品</a>
+      <a href="#videos">影片</a>
+      <a href="#meet">見面</a>
+      <a class="cta" href="#contact">找我合作</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- 1. HERO -->
+<section class="hero" id="top" data-nav="開場">
+  <canvas id="fxField" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <span class="label">台南 AI 實體小聚主辦人・Mii Lab 創辦人</span>
+      <h1>王小咪</h1><p class="en" lang="en" style="margin:0">Sandra</p>
+      <p class="tagline" id="typeLine">在台南，帶大家把 AI 用起來。</p>
+      <ul class="titles">
+        <li>台南 AI 實體小聚主辦人</li>
+        <li>AI 實作者・50+ 件作品</li>
+        <li>連鎖餐飲企業 PM</li>
+      </ul>
+      <p class="intro-p">14 年品牌行銷出身、非工程背景。現在是連鎖餐飲企業的 PM，負責 AI 專案；每個月在台南辦實體聚會，把做法拆成一般人也跟得上的步驟。</p>
+      <div class="links">
+        <a class="btn pri" href="#contact">邀約演講・合作 →</a>
+        <a class="btn ghost" href="https://mii-lab.tw/" target="_blank" rel="noopener">Mii Lab 官網 ↗</a>
+        <a class="btn ghost" href="https://www.threads.net/@mkt_girleat" target="_blank" rel="noopener">Threads ↗</a>
+        <a class="btn ghost" href="https://www.youtube.com/@miilabtw" target="_blank" rel="noopener">YouTube ↗</a>
+      </div>
+    </div>
+    <figure class="specimen">
+      <div class="ph" style="--c:#796C62"><img src="images/sandra-portrait.webp" width="749" height="1000" alt="王小咪 Sandra 本人照片" decoding="async"></div>
+      <span class="tag">SANDRA · TAINAN</span>
+      <figcaption>王小咪 Sandra</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- shrink band -->
+<section class="band" aria-label="台南 AI 小聚現場">
+  <div class="stick">
+    <figure id="bandFig">
+      <div class="ph" style="--c:#867F78"><img src="images/m0923-1.webp" width="1000" height="750" alt="9/23 台南 AI 小聚現場，滿場的參加者坐著聽分享" loading="lazy" decoding="async"></div>
+      <figcaption class="cap">9/23 台南 AI 小聚現場</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 2. NUMBERS -->
+<section class="sec" id="numbers" data-nav="重點數字">
+  <div class="wrap">
+    <span class="label">KEY NUMBERS</span>
+    <h2 class="h2 rise">她的數字，<br>都長在試算表裡。</h2>
+    <p class="lead">做報表起家的人，連自我介紹也用儲存格說話。</p>
+    <div class="sheet" role="group" aria-label="重點數字">
+      <div class="fbar"><b>fx</b><span id="fx">=SUM(實體活動) → 7 場，2026.8 起每月一場</span></div>
+      <div class="cells">
+        <div class="colh"></div><div class="colh">A</div><div class="colh">B</div><div class="colh">C</div><div class="colh">D</div>
+        <div class="rowh">1</div>
+        <div class="cell" data-fx="=SUM(實體活動) → 7 場，2026.8 起每月一場"><div class="big stat" data-stat="0" data-n="7"><span class="sr-only">7 場</span></div><p>台南實體活動，2026.8 起</p></div>
+        <div class="cell" data-fx="=COUNTA(社群成員) → 200+ 人"><div class="big stat" data-stat="1" data-n="200" data-plus><span class="sr-only">200+ 人</span></div><p>台南 AI 社群成員</p></div>
+        <div class="rowh r2" style="display:none">2</div>
+        <div class="cell" data-fx="=COUNTIF(作品,&quot;能動&quot;) → 50+ 件"><div class="big stat" data-stat="2" data-n="50" data-plus><span class="sr-only">50+ 件</span></div><p>件能動的 AI 作品</p></div>
+        <div class="cell" data-fx="=YEARS(品牌行銷 PM) → 14 年"><div class="big stat" data-stat="3" data-n="14" data-u="年"><span class="sr-only">14 年</span></div><p>品牌行銷 PM 年資</p></div>
+      </div>
+      <div class="cells2" style="border-top:1px solid #E6DCC8">
+        <div class="rowh" style="background:#F5F0E5;font-family:var(--mono);color:#8A7F6C;display:flex;align-items:center;justify-content:center;border-right:1px solid #E6DCC8">3</div>
+        <div class="cell s2" data-fx="=COUNTUNIQUE(產業) → 8"><div class="big"><span class="count" data-count="8">8</span><span class="u">個產業</span></div><p>文化觀光、FMCG、設計、電商、餐飲採購、連鎖餐飲、二房東、自媒體</p></div>
+        <div class="cell s2" data-fx="=新品上架(3 年) → 15 支"><div class="big"><span class="count" data-count="15">15</span><span class="u">支新品</span></div><p>食品大廠品牌行銷，三年上架，另有 5 檔節慶禮盒</p></div>
+        <div class="cell s2" data-fx="=AVERAGE(業績年成長) → 50%"><div class="big"><span class="count" data-count="50">50</span><span class="u">%</span></div><p>負責 5 個品牌期間，業績年平均成長</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. CAREER -->
+<section class="sec" id="career" data-nav="學經歷" style="padding-top:40px">
+  <div class="wrap">
+    <span class="label">CAREER</span>
+    <h2 class="h2 rise">從品牌行銷，<br>走進 AI 落地現場。</h2>
+    <p class="lead">跨過 8 個產業的 PM，2025 年起自學 AI，把工作一個個變成能用的工具。</p>
+    <div class="strip">
+      <figure>
+        <div class="ph" style="--c:#7A7873"><img src="images/m0819-2.webp" width="563" height="1000" alt="8/19 第一場台南 AI 小聚，主持人拿著麥克風開場" loading="lazy" decoding="async" style="object-position:50% 30%"></div>
+        <figcaption>8/19 第一場台南 AI 小聚開場</figcaption>
+      </figure>
+      <figure>
+        <div class="ph" style="--c:#7F7979"><img src="images/n1002-1.webp" width="1000" height="750" alt="10/2 新手村現場，參加者帶著電腦一起實作" loading="lazy" decoding="async"></div>
+        <figcaption>10/2 新手村現場：零基礎的人，帶一台電腦來就好</figcaption>
+      </figure>
+    </div>
+    <div class="cols">
+      <div class="col">
+        <h3>現職</h3>
+        <ul>
+          <li><b>連鎖餐飲企業 PM</b>負責政府 AI 專案和部門的 AI 落地專案，已上線門市收班填報、總部點鈔、班表轉換等內部工具。</li>
+          <li><span class="yr">2026.8–</span><b>台南 AI 實體小聚主辦人</b>每月一場小聚，兩個月一場新手村。</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>創業與教學</h3>
+        <ul>
+          <li><span class="yr">2026</span><b>創立 Mii Lab</b>把 AI 落地從企業帶到一般大眾。</li>
+          <li><b>企業內訓・講座</b>到企業帶 AI 自動化課程，受邀分享非工程師怎麼用 AI 做出能用的東西。</li>
+          <li><span class="yr">2026.12</span><b>AI 共學圈開張</b>線上共學，每月一場會員直播。</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>品牌行銷經歷</h3>
+        <ul>
+          <li><b>食品大廠品牌行銷</b>負責 5 個品牌，三年上架 15 支新品和 5 檔節慶禮盒。</li>
+          <li><b>電商通路</b>接手兩個電商平台，業績比接手前一個月成長 25% 和 30%。</li>
+          <li><b>連鎖飲料新事業</b>一年開發 6 支冰品，國際獎項 4 個品項得獎。</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>AI 實作</h3>
+        <ul>
+          <li><span class="yr">2025–</span><b>自學 AI</b>非工程背景，用 Claude、Claude Code、Google Apps Script 做出 50 件以上的系統與工具。</li>
+          <li><b>療癒 App「放空」</b>已在 App Store 上架。</li>
+          <li><span class="yr">2026.12</span><b>WebConf 2026 現場筆記</b>兩天共聽 15 場，整理成文章分享。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="marq" aria-label="跨過的產業與職能">
+      <div class="track">
+        <span class="k">文化觀光</span><span>活動企劃</span><span class="k">FMCG</span><span>品牌行銷</span><span class="k">設計</span><span>社群小編</span><span class="k">電商</span><span>平面設計</span><span class="k">餐飲採購</span><span>電商業務</span><span class="k">連鎖餐飲</span><span>代工接洽</span><span class="k">二房東</span><span>食品採購</span><span class="k">自媒體</span><span>品牌與設計業務</span>
+        <span class="k" aria-hidden="true">文化觀光</span><span aria-hidden="true">活動企劃</span><span class="k" aria-hidden="true">FMCG</span><span aria-hidden="true">品牌行銷</span><span class="k" aria-hidden="true">設計</span><span aria-hidden="true">社群小編</span><span class="k" aria-hidden="true">電商</span><span aria-hidden="true">平面設計</span><span class="k" aria-hidden="true">餐飲採購</span><span aria-hidden="true">電商業務</span><span class="k" aria-hidden="true">連鎖餐飲</span><span aria-hidden="true">代工接洽</span><span class="k" aria-hidden="true">二房東</span><span aria-hidden="true">食品採購</span><span class="k" aria-hidden="true">自媒體</span><span aria-hidden="true">品牌與設計業務</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. EXPERTISE -->
+<section class="sec" id="expertise" data-nav="專長" style="padding-top:40px">
+  <div class="wrap">
+    <span class="label">EXPERTISE</span>
+    <h2 class="h2 rise">她最拿手的，<br>是把人聚起來一起做。</h2>
+    <p class="lead">點照片上的紅點，看一場台南 AI 小聚怎麼進行。</p>
+    <div class="bento">
+      <article class="card big">
+        <div class="hot" id="hot">
+          <img src="images/m0819-1.webp" width="1000" height="750" alt="8/19 第一場台南 AI 小聚，台上分享者講解，台下參加者帶著筆電" loading="lazy" decoding="async">
+        </div>
+        <div class="body">
+          <span class="label">01 · 最強項</span>
+          <h3>台南 AI 實體小聚</h3>
+          <p>2026 年 8 月起每月一場，主辦也主持。上半場請分享者聊自己用 AI 做的東西：做了什麼、卡在哪、後來怎麼解；下半場自由交流，帶做一半的作品來也行。社群已超過 200 人。</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ph" style="--c:#837A7E"><img src="images/n1002-5.webp" width="1000" height="563" alt="新手村下半場現場實作，參加者在桌邊用電腦操作" loading="lazy" decoding="async"></div>
+        <div class="body"><h3>AI 新手村</h3><p>現場帶零基礎的人做出第一個作品，帶過「一句話做出旅遊行程網站」「讓 AI 做出像你做的簡報」。</p></div>
+      </article>
+      <article class="card">
+        <div class="ph" style="--c:#6089B4"><img src="images/own_fangkong.webp" width="760" height="378" alt="療癒 App「放空」畫面" loading="lazy" decoding="async"></div>
+        <div class="body"><h3>AI 實作者</h3><p>報表、官網、營運系統、LINE bot、動畫和遊戲，50+ 件作品；療癒 App「放空」已上架。</p></div>
+      </article>
+      <article class="card">
+        <div class="ph" style="--c:#F6F4F1"><img src="images/own_liveboard.webp" width="720" height="450" alt="LiveBoard 課堂即時問答工具畫面" loading="lazy" decoding="async"></div>
+        <div class="body"><h3>企業內訓與講座</h3><p>帶團隊把每天重複的工作做成自己會跑的工具；上課用的 LiveBoard 互動工具也是她自己做的。</p></div>
+      </article>
+      <article class="card">
+        <div class="ph" style="--c:#B48B76"><img src="images/michiko-after.webp" width="900" height="563" alt="甜點品牌官網畫面" loading="lazy" decoding="async"></div>
+        <div class="body"><h3>品牌行銷 PM</h3><p>14 年品牌行銷底子，讓 AI 做出來的東西有品牌感，例如這個一天做完的甜點品牌官網。</p></div>
+      </article>
+    </div>
+    <div class="prods">
+      <div class="prod"><b>AI 共學圈</b><span>線上共學，每週一、週四回答問題，每月一場會員直播。</span><a data-no-nw href="https://mii-lab.tw/camp" target="_blank" rel="noopener">看共學圈 ↗</a></div>
+      <div class="prod"><b>企業 AI 顧問</b><span>先看清楚流程卡在哪，再把 AI 放進該放的位置。</span><a data-no-nw href="https://mii-lab.tw/enterprise" target="_blank" rel="noopener">看企業顧問 ↗</a></div>
+      <div class="prod"><b>企業 AI 自動化內訓</b><span>帶團隊拆解自己的工作流，做成會跑的工具。</span><a data-no-nw href="https://mii-lab.tw/training" target="_blank" rel="noopener">看企業內訓 ↗</a></div>
+      <div class="prod"><b>療癒 App「放空」</b><span>App 加介紹頁，從構想到上架都是她自己做。</span><a data-no-nw href="https://mii-lab.tw/fangkong/" target="_blank" rel="noopener">看放空 ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section class="sec method" id="method" data-nav="方法論">
+  <div class="wrap">
+    <span class="label">METHOD</span>
+    <h2 class="h2 rise">不是學 code，<br>是把工作拆清楚再交給 AI。</h2>
+    <p class="lead">這套四步驟，是她做出 50+ 件作品的方法，也是課程的核心。</p>
+    <div class="mgrid">
+      <div class="wheel" id="wheel">
+        <svg viewBox="-260 -260 520 520" role="img" aria-label="四步驟方法論：看懂、拆解、讓 AI 接、驗收加重跑">
+          <g id="segs"></g>
+          <circle r="92" fill="var(--paper2)"/>
+          <text class="center" text-anchor="middle" y="-4">Mii</text>
+          <text class="center" text-anchor="middle" y="30" style="font-size:22px">workflow</text>
+        </svg>
+      </div>
+      <div>
+        <div class="mcard" id="mcard" aria-live="polite">
+          <span class="k">STEP 01</span>
+          <h3>看懂</h3>
+          <p>先把工作流程拆出來，看哪一段值得自動化。</p>
+          <i class="prog"></i>
+        </div>
+        <div class="msteps" role="tablist" aria-label="方法步驟">
+          <button role="tab" aria-selected="true">01 看懂</button><button role="tab" aria-selected="false">02 拆解</button><button role="tab" aria-selected="false">03 讓 AI 接</button><button role="tab" aria-selected="false">04 驗收＋重跑</button>
+        </div>
+      </div>
+    </div>
+    <div class="tools">
+      <div class="morph" id="morph"><canvas aria-hidden="true"></canvas><span class="cap">滑過右邊的項目 →</span></div>
+      <div>
+        <h3 class="h2" style="font-size:2rem;margin-top:0">最近每天在用的 AI</h3>
+        <ul class="tlist" id="tlist">
+          <li tabindex="0"><b>MCP</b><span>把營運資料和社群工具接給 AI，用講的就能查數字、整理訊息。</span></li>
+          <li tabindex="0"><b>Claude Code</b><span>做網站、內部工具和自動化，Mii Lab 官網也是這樣做出來的。</span></li>
+          <li tabindex="0"><b>AI agent 的規則檔</b><span>寫好誰做哪一段、做到哪算完成、做完怎麼驗收。</span></li>
+          <li tabindex="0"><b>AI 工具權限管理</b><span>接 AI 之前先想好：能碰哪些資料、金鑰放哪、出事怎麼收回。</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. JOURNEY -->
+<section class="sec" id="journey" data-nav="一路走來">
+  <div class="wrap">
+    <span class="label">JOURNEY</span>
+    <h2 class="h2 rise">我也是從零開始的，<br>一階一階走上來。</h2>
+    <p class="lead">一年半前，她只會把 ChatGPT 當 Google 用。卡住了就問、做壞了就重來。</p>
+    <div class="stairs">
+      <figure>
+        <div class="ph" style="--c:#F4ECDC"><img data-slot="IMG-001" src="images/img-001.webp" width="1000" height="750" alt="一階一階往上爬的階梯插畫，象徵從零開始自學 AI 的六個階段" loading="lazy" decoding="async"></div>
+      </figure>
+      <div>
+        <ol class="steps" aria-label="自學 AI 的六個階段">
+          <li style="--h:30;--i:0"><span class="no">01</span></li>
+          <li style="--h:44;--i:1"><span class="no">02</span></li>
+          <li style="--h:58;--i:2"><span class="no">03</span></li>
+          <li style="--h:72;--i:3"><span class="no">04</span></li>
+          <li style="--h:86;--i:4"><span class="no">05</span></li>
+          <li style="--h:100;--i:5"><span class="no">06</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="stepcap" data-no-nw><span><b><i>01</i> 起點：ChatGPT</b>當 Google 用，做筆記、寫文案</span><span><b><i>02</i> GAS 自動化報表</b>數字開始自己動</span><span><b><i>03</i> 做出網頁上線</b>讓別人用我做的東西</span><span><b><i>04</i> 碰資料庫</b>資料上雲端保管</span><span><b><i>05</i> 自動發文、LINE bot</b>讓 AI 長出手腳</span><span><b><i>06</i> AI 代理與守門</b>夜班自動巡邏</span></div>
+
+    <div class="tl">
+      <div class="tl-item">
+        <div class="txt"><span class="when">14 年</span><h3>品牌行銷 PM，跨 8 個產業</h3><p>從文化觀光、食品大廠到連鎖餐飲，協調品管、研發、採購、營運、財務、資訊。</p></div>
+        <div class="mini">工作之外，她潛水、滑雪、打泰拳。</div>
+      </div>
+      <div class="tl-item">
+        <div class="txt"><span class="when">2025</span><h3>自學 AI，把工作變成工具</h3><p>沒上過課，用「模仿」學：看別人怎麼做，照著做出自己的版本。</p></div>
+        <div class="mini">第一批作品：用 Google 試算表加 GAS，讓報表數字自己跑。</div>
+      </div>
+      <div class="tl-item">
+        <div class="txt"><span class="when">2026/9/23</span><h3>小聚變成固定的聚會</h3><p>每場請幾位分享者上台聊自己做的東西，下半場自由交流。</p></div>
+        <figure class="ph tall" style="--c:#93876F"><img src="images/m0923-2.webp" width="750" height="1000" alt="9/23 台南 AI 小聚，分享者站在投影幕前分享作品" loading="lazy" decoding="async"></figure>
+      </div>
+      <div class="tl-item">
+        <div class="txt"><span class="when">2026/10/2</span><h3>為零基礎的人開新手村</h3><p>不收費，兩個月一場；中間請一位同樣從零開始的人，聊他怎麼開始用 AI。</p></div>
+        <figure class="ph tall" style="--c:#8D8984"><img src="images/n1002-4.webp" width="750" height="1000" alt="10/2 新手村中間小分享，分享者在台前講話" loading="lazy" decoding="async"></figure>
+      </div>
+      <div class="tl-item">
+        <div class="txt"><span class="when">2026/12</span><h3>開張 AI 共學圈</h3><p>新工具、新做法她先試、先踩坑，再整理好交給會員。</p></div>
+        <div class="mini">同月，把 WebConf 2026 兩天聽到的 15 場整理成筆記公開。</div>
+      </div>
+    </div>
+
+    <blockquote class="quote rise">
+      <p>跨領域不是讓我會得多，是讓我聽得懂每個產業的人在卡什麼。</p>
+      <cite>Sandra, 2026・Mii Lab〈關於我〉</cite>
+    </blockquote>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section class="sec" id="works" data-nav="代表作品" style="padding-top:40px">
+  <div class="wrap">
+    <span class="label">WORKS</span>
+    <h2 class="h2 rise">做出來、上線，<br>別人真的在用。</h2>
+    <p class="lead">從報表到 LINE bot、從官網到遊戲。點標籤篩選，網址會記住你選的分類。</p>
+    <div class="ftags" id="ftags" role="group" aria-label="作品分類"></div>
+    <div class="works" id="worksGrid"></div>
+    <p class="note">客戶專案的畫面已改為示意圖，品牌與數字都不是真實資料。完整 50+ 件見 <a href="https://mii-lab.tw/works" target="_blank" rel="noopener">Mii Lab 作品集 ↗</a></p>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section class="sec" id="videos" data-nav="影片" style="padding-top:40px">
+  <div class="wrap">
+    <span class="label">VIDEOS</span>
+    <h2 class="h2 rise">每週四，<br>用白話拆一個 AI 題目。</h2>
+    <p class="lead">YouTube @miilabtw 的直播回放，點縮圖才載入影片。</p>
+    <div class="vids" id="vids"><span class="vfollow" aria-hidden="true">看影片</span></div>
+    <a class="daily" id="daily" href="https://mii-lab.tw/blog" target="_blank" rel="noopener">
+      <div><span class="k">今天推薦這一集</span><b id="dailyT">Mii Lab Blog</b><span id="dailyS">影片、AI 教學、職場觀察</span></div>
+      <span class="arr">去看 ↗</span>
+    </a>
+  </div>
+</section>
+
+<!-- MEET -->
+<section class="sec" id="meet" data-nav="見面" style="padding-top:40px">
+  <div class="wrap">
+    <span class="label">MEET</span>
+    <h2 class="h2 rise">在台南，<br>每個月見一次面。</h2>
+    <p class="lead">辦過的場次和接下來的活動，點月曆上有點點的日子看詳情。地點在台南市中西區，報名後通知。</p>
+    <div class="mgrid2">
+      <div class="cal" id="cal">
+        <div class="top"><button type="button" class="prev" aria-label="上個月">‹</button><b class="ttl"></b><button type="button" class="next" aria-label="下個月">›</button></div>
+        <div class="dow"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+        <div class="days"></div>
+        <div class="out" aria-live="polite">點有點點的日期，看那天的活動。</div>
+      </div>
+      <ul class="evs" id="evs"></ul>
+    </div>
+    <div class="voices">
+      <figure class="voice"><p>讓我知道自己的 AI 放進接案的可能模樣。</p><small>10 月台南 AI 小聚・參加者</small></figure>
+      <figure class="voice"><p>謝謝舉辦 AI 小聚，讓大家有一個機會可以聚在一起，很期待這個地方未來的發展。</p><small>11 月台南 AI 小聚・參加者</small></figure>
+      <figure class="voice"><p>收穫良多，非常喜歡今天的課程。</p><small>10 月新手村・參加者</small></figure>
+    </div>
+    <p class="note">摘自活動後的回饋問卷，不具名。</p>
+  </div>
+</section>
+
+<!-- INVITE -->
+<section class="sec method" id="invite" data-nav="邀約">
+  <div class="wrap">
+    <span class="label">INVITE</span>
+    <h2 class="h2 rise">你是誰，<br>就從哪裡開始找她。</h2>
+    <p class="lead">選一個最像你的身分，跟你有關的服務和講題會亮起來。</p>
+    <div class="inv">
+      <figure>
+        <div class="ph" style="--c:#A89F9A"><img src="images/n1002-2.webp" width="751" height="1000" alt="新手村上半場，講者拿著麥克風在投影幕前講解" loading="lazy" decoding="async"></div>
+        <figcaption>新手村上半場：先講這幾個月 AI 最大的改變</figcaption>
+      </figure>
+      <div>
+        <div class="whos" id="whos" role="group" aria-label="選擇身分"></div>
+        <p class="whores" id="whores" aria-live="polite">九項都可以聊，點一個身分幫你挑重點。</p>
+        <div class="offers" id="offers">
+          <div class="offer" data-id="1"><span class="t">講題・給主管</span><b>品牌策略與轉型路徑</b><span>預算怎麼分、業績怎麼撐，AI 放在哪裡最划算。</span></div>
+          <div class="offer" data-id="2"><span class="t">講題・給採購、財務</span><b>對帳、月結、報表自動化</b><span>關帳、對發票、看現金流，哪些可以交給 AI 先跑一遍。</span></div>
+          <div class="offer" data-id="3"><span class="t">講題・給業務、客服</span><b>客戶旅程與會員資料</b><span>客人從哪來、卡在哪、往哪走，用資料看清楚。</span></div>
+          <div class="offer" data-id="4"><span class="t">講題・給人資、訓練</span><b>員工技能盤點與 AI 學習路徑</b><span>非工程背景怎麼學會 AI，這條路她剛走過。</span></div>
+          <div class="offer" data-id="5"><span class="t">服務</span><b>企業 AI 顧問</b><span>先約 30 分鐘對談，再走進部門做流程健檢，最後把工具做出來導入。</span></div>
+          <div class="offer" data-id="6"><span class="t">服務</span><b>企業 AI 自動化內訓</b><span>帶團隊拆解自己的工作流。</span></div>
+          <div class="offer" data-id="7"><span class="t">活動</span><b>台南 AI 小聚</b><span>給已經在動手做的人，每月一場。</span></div>
+          <div class="offer" data-id="8"><span class="t">活動</span><b>AI 新手村</b><span>零基礎，兩個月一場，現場做出第一個作品。</span></div>
+          <div class="offer" data-id="9"><span class="t">線上</span><b>每週影片與 AI 共學圈</b><span>每週四更新影片；想往前走，加入線上共學。</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec contact" id="contact" data-nav="聯絡">
+  <canvas id="fxContour" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="label">CONTACT</span>
+    <h2 class="h2 rise">想找她，<br>寄一封信就好。</h2>
+    <p class="lead">演講或分享邀約、企業內訓與顧問、其他合作，她都會親自回信。10–100 家店的連鎖品牌、創辦人還在第一線的公司，特別合得來。</p>
+    <div class="cgrid">
+      <ul class="clist">
+        <li><a id="mailLink" href="#contact"><span>Email</span><small id="mailText">寄信給 Sandra</small></a></li>
+        <li><a href="https://mii-lab.tw/" target="_blank" rel="noopener"><span>官網 Mii Lab</span><small>mii-lab.tw ↗</small></a></li>
+        <li><a href="https://www.threads.net/@mkt_girleat" target="_blank" rel="noopener"><span>Threads</span><small>@mkt_girleat ↗</small></a></li>
+        <li><a href="https://www.youtube.com/@miilabtw" target="_blank" rel="noopener"><span>YouTube</span><small>@miilabtw ↗</small></a></li>
+        <li><a href="https://www.facebook.com/mktgirleat/" target="_blank" rel="noopener"><span>Facebook</span><small>Mii-Lab ↗</small></a></li>
+        <li><a href="https://www.instagram.com/mkt_girleat" target="_blank" rel="noopener"><span>Instagram</span><small>@mkt_girleat ↗</small></a></li>
+        <li><a href="https://mii-lab.tw/blog" target="_blank" rel="noopener"><span>Blog</span><small>影片與文章 ↗</small></a></li>
+      </ul>
+      <div class="asks" id="asks">
+        <h3>還在猶豫？讓 AI 幫你評估</h3>
+        <div id="askList"></div>
+        <p class="hint">會開啟 ChatGPT 並預填問題，可能要自己按送出。</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <span class="me">王小咪 Sandra · Tainan</span>
+    <ul>
+      <li>本網頁由 <a href="https://www.tava-ai.com/" target="_blank" rel="noopener">TAVA AI</a> 製作</li>
+      <li>出品人 <a href="https://www.bymyway.com/" target="_blank" rel="noopener">大樹教練</a></li>
+      <li>友善連結 <a href="https://event.bymyway.com/curated/rongtree/" target="_blank" rel="noopener">榮樹下</a></li>
+      <li><a href="https://event.bymyway.com/curated/skyteam/" target="_blank" rel="noopener">顧問師天團・人才軍火庫</a></li>
+    </ul>
+  </div>
+</footer>
+
+<nav class="dots" id="dots" aria-label="段落導覽"></nav>
+<button class="totop" id="totop" type="button">↑ 回到頂端</button>
+<a class="breath" id="breath" href="#contact" aria-label="寄信給 Sandra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+<div class="breath-tip" id="breathTip">想邀她演講？寄信給 Sandra</div>
+<div class="pres" aria-label="簡報模式"><button type="button" id="pPrev" aria-label="上一站">↑</button><button type="button" id="pNext" aria-label="下一站">↓</button></div>
+
+<script>
+/* ⑥ 內容資料 */
+const DATA={
+  works:[
+    {img:'report-dash',w:1000,h:703,c:'#E5E5E0',t:'社群 × 廣告每日儀表板',s:'報表・示意',tag:'報表'},
+    {img:'own_kyoto',w:720,h:919,c:'#B9B4A5',t:'旅遊行程網站',s:'一段 prompt 做出旅遊 App',tag:'官網與 App',url:'https://kyoto-trip-course.vercel.app/'},
+    {img:'own_sch_home',w:720,h:450,c:'#F9F2EF',t:'智慧排班系統',s:'營運系統・示意',tag:'營運系統'},
+    {img:'own_line_inbox',w:1000,h:625,c:'#D8DEDB',t:'LINE 想法收件匣',s:'用傳的，LINE 幫你整理',tag:'LINE bot'},
+    {img:'anim-health',w:565,h:1000,c:'#391E1E',t:'寶寶中耳炎衛教動畫',s:'動畫・示範',tag:'動畫影片'},
+    {img:'own_siteradar',w:720,h:450,c:'#F1E9DE',t:'商圈雷達',s:'開店前先看商圈',tag:'營運系統'},
+    {img:'own_yifang',w:900,h:563,c:'#19281E',t:'乙方格鬥天王',s:'手機打開就能玩',tag:'遊戲互動',url:'https://yifang-fighter.vercel.app/'},
+    {img:'own_sumi',w:760,h:378,c:'#E5E1D6',t:'墨流し 水墨流體',s:'互動水墨',tag:'遊戲互動',url:'https://suminagashi-lime.vercel.app/'}
+  ],
+  videos:[
+    {id:'O5f4kEe0qiw',ep:'EP.08・2026.09.03',t:'AI 生成的簡報，如何去除 AI 味？'},
+    {id:'_mHKrDLuq6U',ep:'EP.04・2026.08.06',t:'沒有工程背景，要怎麼自學 AI？'},
+    {id:'nOrb_BojHfU',ep:'EP.05・2026.08.13',t:'用 AI 做網站，怎麼讓它做出你要的樣子？'},
+    {id:'3-NdGhYljz4',ep:'EP.12・2026.10.22',t:'一個人怎麼用 AI 跑完一整天的工作？'}
+  ],
+  daily:[
+    ['ep01','EP.01','照 AI 的建議做出一套系統，為什麼最後整個刪掉？'],
+    ['ep02','EP.02','怎麼讓新聞每天自動寄到信箱？'],
+    ['ep03','EP.03','AI 講到一半被打斷會怎樣？ChatGPT 即時語音實測'],
+    ['ep06','EP.06','用 AI 做儀表板，最難的是哪一步？'],
+    ['ep07','EP.07','叫 AI 做 Excel，為什麼改了條件數字卻不會動？'],
+    ['ep09','EP.09','AI 幫你寫完文件，為什麼反而更難改？'],
+    ['ep10','EP.10','提案可以不寄 PPT，改給對方一個網址嗎？'],
+    ['ep11','EP.11','網站做好了，怎麼讓大家一起用？'],
+    ['webconf-2026-day1','2026.12.11','WebConf 2026 第一天：AI 接上工具之後，人要顧好的四件事'],
+    ['webconf-2026-day2','2026.12.12','WebConf 2026 第二天：AI 跑起來之後，怎麼看清楚它在做什麼'],
+    ['disk-watchdog','2026.11.06','硬碟快滿了？請 AI 幫你設一個每天檢查空間的看門狗'],
+    ['avatar-mv-captions','2026.12.23','AI 生成的影片，中文字卡要怎麼加？']
+  ],
+  events:[
+    {date:'2026/8/19',title:'第一場台南 AI 小聚',note:'分享者分享作品＋自由交流',url:'https://mii-lab.tw/meetup'},
+    {date:'2026/9/23',title:'台南 AI 小聚',note:'滿場的一晚',url:'https://mii-lab.tw/meetup'},
+    {date:'2026/10/2',title:'AI 新手村',note:'零基礎現場實作',url:'https://mii-lab.tw/newbie'},
+    {date:'2026/11/26',title:'AI 新手村：讓 AI 做出像你做的簡報',note:'帶走自己的簡報風格',url:'https://mii-lab.tw/newbie'},
+    {date:'2026/12/18',title:'AI 共聚',note:'有經驗、沒經驗都一起來',url:'https://mii-lab.tw/meetup'},
+    {date:'2027/1/28',title:'台南 AI 小聚',note:'週四 19:00–21:00，給有在動手做的人',url:'https://mii-lab.tw/meetup'},
+    {date:'2027/3/6',title:'安平露營日',note:'週六，早鳥票開賣中',url:'https://mii-lab.tw/anping'}
+  ],
+  asks:[
+    ['我不會寫程式，也能用 AI 做出自己的工具嗎？','Sandra（王小咪）是非工程背景，2025 年起自學 AI，用 Claude、Claude Code、Google Apps Script 等工具做出 50 件以上的系統與工具。她在台南辦免費的 AI 新手村（兩個月一場，零基礎、帶電腦即可），也有每週四更新的免費 YouTube 影片。'],
+    ['我們是餐飲業／連鎖總部，要怎麼開始做 AI 落地？','Sandra 現職是連鎖餐飲企業的 PM，負責部門的 AI 落地專案。做法是先訪談門市、財務、客服等部門，把現在的流程畫出來，再決定哪些改流程、哪些才需要做工具；已上線門市收班填報、總部點鈔、班表轉換等內部工具。'],
+    ['中小企業想導入 AI，可以找 Sandra 做什麼？','三種方式：企業 AI 顧問（先約 30 分鐘對談，再走進部門做流程健檢，最後把工具做出來導入）；企業 AI 自動化內訓（帶團隊拆解自己的工作流）；或個別接案，做內部工具與自動化。']
+  ]
+};
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+/* ⑭ 圖片清單防跳版：載入後淡入 */
+function fadeIn(img){const f=()=>img.classList.add('ok'); if(img.complete&&img.naturalWidth) f(); else {img.addEventListener('load',f);img.addEventListener('error',f);}}
+
+/* render works */
+(function(){
+  const g=$('#worksGrid');
+  g.innerHTML=DATA.works.map(w=>{const tagA=w.url?'a':'div';return `<${tagA} class="work" data-tag="${w.tag}" ${w.url?`href="${w.url}" target="_blank" rel="noopener"`:''}><div class="ph" style="--c:${w.c};aspect-ratio:${w.w}/${w.h}"><img src="images/${w.img}.webp" width="${w.w}" height="${w.h}" alt="${w.t}畫面" loading="lazy" decoding="async"></div><div class="meta"><b>${w.t}${w.url?' ↗':''}</b><span>${w.s}</span></div></${tagA}>`}).join('');
+  const v=$('#vids');
+  v.insertAdjacentHTML('beforeend',DATA.videos.map(x=>`<button class="vc" type="button" data-yt="${x.id}" aria-label="播放影片：${x.t}"><div class="frame"><img src="images/yt_${x.id}.webp" width="480" height="270" alt="${x.t} 影片縮圖" loading="lazy" decoding="async"><span class="play" aria-hidden="true"></span></div><div class="meta"><span>${x.ep}</span><b>${x.t}</b></div></button>`).join(''));
+})();
+$$('.ph img, .hot img').forEach(fadeIn);
+
+/* ⑯ 篩選＋熱門標籤自動長出＋分享 */
+(function(){
+  const box=$('#ftags'), cnt={};
+  DATA.works.forEach(w=>cnt[w.tag]=(cnt[w.tag]||0)+1);
+  const tags=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,12).map(x=>x[0].slice(0,15));
+  box.innerHTML=`<button type="button" data-t="" aria-pressed="true">全部<small>${DATA.works.length}</small></button>`+tags.map(t=>`<button type="button" data-t="${t}" aria-pressed="false">${t}<small>${cnt[t]}</small></button>`).join('')+`<button type="button" class="share">分享這個分類</button>`;
+  function apply(t){$$('button[data-t]',box).forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));$$('.work').forEach(w=>w.hidden=!!t&&w.dataset.tag!==t)}
+  function fromHash(){const m=decodeURIComponent(location.hash).match(/#tag=(.+)/);apply(m&&tags.includes(m[1])?m[1]:'')}
+  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.classList.contains('share')){const url=location.href;const done=()=>{b.textContent='連結已複製';setTimeout(()=>b.textContent='分享這個分類',1600)};
+      const d={title:document.title,url};if(navigator.share&&(!navigator.canShare||navigator.canShare(d))){navigator.share(d).catch(err=>{if(err.name!=='AbortError'&&navigator.clipboard)navigator.clipboard.writeText(url).then(done)})}else if(navigator.clipboard){navigator.clipboard.writeText(url).then(done)}return}
+    const t=b.dataset.t;apply(t);history.replaceState(null,'',t?'#tag='+encodeURIComponent(t):location.pathname+location.search)});
+  addEventListener('hashchange',fromHash);fromHash();
+})();
+
+/* ㉟ 影片點了才載入＋㊺ 圓形跟隨游標（只在影片區） */
+(function(){
+  const v=$('#vids');
+  v.addEventListener('click',e=>{const b=e.target.closest('.vc');if(!b||b.classList.contains('on'))return;b.classList.add('on');
+    const t=b.querySelector('b').textContent;const f=document.createElement('iframe');
+    f.src=`https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0&playsinline=1`;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=t;
+    b.querySelector('.frame img').replaceWith(f)});
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches||RM) return;
+  const c=$('.vfollow',v);let tx=0,ty=0,x=0,y=0,raf=0,inside=false;
+  v.style.cursor='none';$$('.vc',v).forEach(b=>b.style.cursor='none');
+  function loop(){x+=(tx-x)*.18;y+=(ty-y)*.18;c.style.left=x+'px';c.style.top=y+'px';raf=inside?requestAnimationFrame(loop):0}
+  v.addEventListener('mousemove',e=>{const r=v.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;const onCard=e.target.closest('.vc:not(.on)');c.classList.toggle('on',!!onCard);if(!inside){inside=true;x=tx;y=ty;loop()}});
+  v.addEventListener('mouseleave',()=>{inside=false;c.classList.remove('on')});
+})();
+
+/* ㉞ 每日一推 */
+(function(){const d=new Date(),L=DATA.daily,idx=(d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate())%L.length,it=L[idx];
+  $('#daily').href='https://mii-lab.tw/blog/'+it[0];$('#dailyT').textContent=it[2];$('#dailyS').textContent=it[1]+'・每天自動換一篇';})();
+
+/* ㉒ 場次過期＋⑮ 行事曆＋㉘ 小圖示 */
+(function(){
+  const now=new Date(), re=/(\d{4})\/(\d{1,2})\/(\d{1,2})(?:[–-](\d{1,2}))?/;
+  const evs=DATA.events.map(e=>{const m=e.date.match(re);const y=+m[1],mo=+m[2]-1,d=+m[3];const end=new Date(y,mo,+(m[4]||d),23,59,59);return {...e,y,mo,d,past:end<now,key:`${y}-${mo}-${d}`}});
+  const live='<svg class="ul-i ul-live" viewBox="0 0 24 24" role="img" aria-label="報名中"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><circle class="r" cx="12" cy="12" r="9"/></svg>';
+  const chk='<svg class="ul-i ul-check" viewBox="0 0 24 24" role="img" aria-label="已結束"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  let firstUp=null;
+  $('#evs').innerHTML=evs.map(e=>{if(!e.past&&!firstUp)firstUp=e;return `<li class="${e.past?'past':''}"><span class="d">${e.date}</span><div><b>${e.title}</b><small>${e.note}</small></div><span class="st">${e.past?chk+'已結束':live+'<a href="'+e.url+'" target="_blank" rel="noopener">看活動 ↗</a>'}</span></li>`}).join('');
+  if(!firstUp) $('#evs').insertAdjacentHTML('beforeend','<li><span class="d">—</span><div><b>新梯次即將公布</b></div><span class="st"></span></li>');
+  const cal=$('#cal'),days=$('.days',cal),out=$('.out',cal);
+  let cy=(firstUp||evs[evs.length-1]).y, cm=(firstUp||evs[evs.length-1]).mo;
+  function draw(){
+    $('.ttl',cal).textContent=`${cy} 年 ${cm+1} 月`;
+    const lead=new Date(cy,cm,1).getDay(), n=new Date(cy,cm+1,0).getDate();let h='';
+    for(let i=0;i<lead;i++) h+='<span></span>';
+    for(let d=1;d<=n;d++){const has=evs.filter(e=>e.y===cy&&e.mo===cm&&e.d===d);const today=now.getFullYear()===cy&&now.getMonth()===cm&&now.getDate()===d;
+      h+=`<button type="button" data-d="${d}" class="${has.length?'ev':''} ${today?'today':''}" ${has.length?'':'tabindex="-1" aria-hidden="true"'}>${d}</button>`}
+    days.innerHTML=h;
+  }
+  days.addEventListener('click',e=>{const b=e.target.closest('button.ev');if(!b)return;$$('button',days).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
+    const list=evs.filter(x=>x.y===cy&&x.mo===cm&&x.d===+b.dataset.d);
+    out.innerHTML=list.map(x=>`<b>${x.title}</b>：${x.note}${x.past?'（已結束）':`　<a href="${x.url}" target="_blank" rel="noopener">去報名 ↗</a>`}`).join('<br>')});
+  $('.prev',cal).onclick=()=>{cm--;if(cm<0){cm=11;cy--}draw()};
+  $('.next',cal).onclick=()=>{cm++;if(cm>11){cm=0;cy++}draw()};
+  draw();
+})();
+
+/* ㉛ 我是誰 */
+(function(){
+  const WHOS=[['我是主管、老闆',[1,5,6]],['我在採購、財務',[2,6,5]],['我在業務、客服',[3,6]],['我在人資、訓練',[4,6]],['我想自己學 AI',[8,7,9]]];
+  const box=$('#whos'),res=$('#whores'),offers=$$('.offer');let cur=-1;
+  box.innerHTML=WHOS.map((w,i)=>`<button type="button" aria-pressed="false" data-i="${i}">${w[0]}</button>`).join('');
+  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;cur=cur===i?-1:i;
+    $$('button',box).forEach((x,j)=>x.setAttribute('aria-pressed',j===cur));
+    if(cur<0){offers.forEach(o=>o.classList.remove('hit','dim'));res.textContent='九項都可以聊，點一個身分幫你挑重點。';return}
+    const ids=WHOS[cur][1];offers.forEach(o=>{const h=ids.includes(+o.dataset.id);o.classList.toggle('hit',h);o.classList.toggle('dim',!h)});
+    res.textContent=`可能跟你有關的 ${ids.length} 項：`+ids.map(id=>$(`.offer[data-id="${id}"] b`).textContent).join('、')});
+})();
+
+/* ㉔ 一鍵問 GPT */
+(function(){
+  $('#askList').innerHTML=DATA.asks.map(a=>{const q=`我的顧慮是：${a[0]}\n官方說明：${a[1]}\n請幫我評估，以我的情況，適合從哪一種方式開始？`;
+    return `<div class="ask"><a href="https://chatgpt.com/?q=${encodeURIComponent(q)}" target="_blank" rel="noopener noreferrer">${a[0]}</a><button type="button" data-q="${encodeURIComponent(q)}">複製</button></div>`}).join('');
+  $('#askList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=decodeURIComponent(b.dataset.q);
+    const fail=()=>{if(b.nextElementSibling&&b.nextElementSibling.tagName==='TEXTAREA')return;const t=document.createElement('textarea');t.readOnly=true;t.value=q;t.rows=4;t.onfocus=()=>t.select();b.parentNode.after(t);t.focus()};
+    if(navigator.clipboard)navigator.clipboard.writeText(q).then(()=>{b.textContent='已複製';setTimeout(()=>b.textContent='複製',1600)},fail);else fail()});
+})();
+
+/* Email 用程式組合 */
+(function(){const u='sandra',d='mii-lab.tw',m=u+'@'+d;$('#mailLink').href='mailto:'+m;$('#mailText').textContent=m;$('#breath').href='mailto:'+m;})();
+</script>
+<script>
+/* ===== 互動與特效 ===== */
+/* ⑬ 取景器開場：跳過 */
+(function(){const el=$('#intro');if(!el)return;const end=()=>{el.style.display='none';document.documentElement.classList.remove('play-intro')};
+  $('.skip',el).onclick=end;setTimeout(end,3000);})();
+
+/* 表頭回頂 */
+$('#brandTop').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'});setTimeout(()=>{if(scrollY>2)scrollTo({top:0,behavior:'instant'})},700)});
+
+/* 漢堡 */
+(function(){const b=$('.burger'),n=$('#nav');b.onclick=()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);n.classList.toggle('open',o);b.setAttribute('aria-label',o?'關閉選單':'開啟選單')};
+  n.addEventListener('click',e=>{if(e.target.closest('a')){b.setAttribute('aria-expanded','false');n.classList.remove('open')}})})();
+
+/* ㊻ 同頁連結平滑捲動（扣表頭）＋⑫ 導覽簾幕轉場 */
+(function(){
+  const hdH=()=>$('.hd').offsetHeight||80;
+  function go(el,smooth){const top=scrollY+el.getBoundingClientRect().top-Math.max(hdH(),parseInt(getComputedStyle(el).scrollMarginTop)||0);scrollTo({top,behavior:smooth&&!RM?'smooth':'auto'})}
+  window.__go=go;let tok=0;const cur=$('#curtain');
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.id==='brandTop')return;
+    const id=a.getAttribute('href').slice(1);if(!id||id.startsWith('tag='))return;const el=document.getElementById(id);if(!el)return;e.preventDefault();history.pushState(null,'','#'+id);
+    if(a.closest('#nav')&&!RM&&cur.animate){const my=++tok;const ease='cubic-bezier(.645,.045,.355,1)';
+      cur.animate([{transform:'translateY(100%)'},{transform:'translateY(0)'}],{duration:460,easing:ease,fill:'forwards'}).finished.then(()=>{if(my!==tok)return;go(el,false);
+        cur.animate([{transform:'translateY(0)'},{transform:'translateY(-100%)'}],{duration:500,easing:ease,fill:'forwards'})});}
+    else go(el,true)});
+  const fromHash=()=>{const h=location.hash.slice(1);if(!h||h.startsWith('tag='))return;const el=document.getElementById(h);if(el){go(el,false);setTimeout(()=>go(el,false),150)}};
+  addEventListener('load',fromHash);addEventListener('popstate',fromHash);
+})();
+
+/* ⑪ 文字升起 */
+(function(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -8% 0px'});
+  $$('.rise').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in');else io.observe(el)})})();
+
+/* ㊹ 逐字打字＋游標 */
+(function(){const el=$('#typeLine');if(RM)return;const txt=el.textContent;el.setAttribute('aria-label',txt);
+  el.innerHTML=[...txt].map(c=>`<span aria-hidden="true" style="opacity:0">${c}</span>`).join('')+'<i class="cur" aria-hidden="true"></i>';
+  const sp=$$('span',el),cur=$('.cur',el);let i=0;
+  const place=k=>{const s=sp[k];cur.style.setProperty('--cx',(s.offsetLeft+s.offsetWidth+4)+'px');cur.style.setProperty('--cy',s.offsetTop+'px')};
+  const t=setInterval(()=>{if(i>=sp.length){clearInterval(t);setTimeout(()=>cur.style.opacity=0,500);return}sp[i].style.opacity=1;place(i);i++},50);
+  addEventListener('resize',()=>place(Math.max(0,i-1)));})();
+
+/* ⑧ 捲動縮框開場 */
+(function(){const fig=$('#bandFig'),band=$('.band');if(!fig)return;let cur=0,tgt=0,raf=0;
+  const ease=p=>-(Math.cos(Math.PI*p)-1)/2;
+  function calc(){const r=band.getBoundingClientRect();const total=Math.max(1,band.offsetHeight-innerHeight*.95);tgt=Math.min(1,Math.max(0,-r.top/total))}
+  function frame(){cur+=(tgt-cur)*.18;const p=ease(cur),mob=innerWidth<760,inset=(mob?14:10)*p*4,W=innerWidth,H=fig.parentNode.clientHeight;
+    const sx=1-(1-Math.max((W-2*inset*6)/W,.80))*p, sy=1-(1-Math.max((H-2*inset*6)/H,.80))*p;
+    fig.style.transform=`scale(${sx},${sy})`;fig.querySelector('.ph').style.setProperty('--br',(mob?22:18)*p/Math.min(sx,sy)+'px');
+    if(Math.abs(tgt-cur)>.001)raf=requestAnimationFrame(frame);else raf=0}
+  if(RM){return}
+  addEventListener('scroll',()=>{calc();if(!raf)raf=requestAnimationFrame(frame)},{passive:true});calc();frame();})();
+
+/* ⑨ 滾輪數字 */
+(function(){$$('.stat').forEach(el=>{const n=el.dataset.n,si=+el.dataset.stat;let h='<span aria-hidden="true" style="display:inline-flex">';
+  [...n].forEach((d,pi)=>{h+=`<span class="stat-digit" style="--end:${20+ +d};--stat:${si};--pos:${pi}"><span class="reel">${Array.from({length:30},(_,k)=>`<span>${k%10}</span>`).join('')}</span></span>`});
+  h+='</span>'+(el.dataset.plus!==undefined?'<span class="plus" aria-hidden="true">+</span>':'')+`<span class="u" aria-hidden="true">${el.dataset.u||(si===0?'場':si===1?'人':'件')}</span>`;el.insertAdjacentHTML('beforeend',h)});
+  if(RM)return;const sheet=$('.sheet');const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();
+    $$('.stat',sheet).forEach(s=>s.dataset.motion='ready');requestAnimationFrame(()=>requestAnimationFrame(()=>$$('.stat',sheet).forEach(s=>s.dataset.motion='running')))}},{threshold:.25});
+  if(sheet.getBoundingClientRect().top>innerHeight) io.observe(sheet);
+  /* 公式列跟著儲存格換 */
+  $$('.cell',sheet).forEach(c=>{const f=()=>$('#fx').textContent=c.dataset.fx;c.addEventListener('mouseenter',f);c.addEventListener('focus',f);c.tabIndex=0});})();
+
+/* ③ 數字跳動（預設已是終值） */
+(function(){if(RM)return;const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,to=+el.dataset.count,t0=performance.now();
+  (function f(t){const k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f);else el.textContent=to})(t0)}),{threshold:.35});
+  $$('.count').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight)io.observe(el)})})();
+
+/* ⑩ 跑馬燈：進畫面才跑 */
+(function(){const m=$('.marq');new IntersectionObserver(es=>m.classList.toggle('run',es[0].isIntersecting&&!RM)).observe(m)})();
+
+/* ④ 亮點＋雷射說明卡 */
+(function(){const box=$('#hot'),img=$('img',box);
+  const P=[{x:52,y:50,t:'上半場：分享者上台',d:'每場請幾位分享者聊自己做的東西：做了什麼、為什麼做、卡在哪。'},
+           {x:37,y:70,t:'帶電腦來',d:'做一半的、正在卡關的都算，開電腦給人看最快。'},
+           {x:90,y:91,t:'邊聽邊做筆記',d:'不少人現場就打開 AI 跟著試。'},
+           {x:46,y:18,t:'每月一場，社群 200+',d:'下半場自由交流，認識同樣在動手做的人。'}];
+  const laser=document.createElement('i');laser.className='laser';const tip=document.createElement('div');tip.className='tip';box.append(laser,tip);
+  P.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.className='dot';b.textContent=i+1;b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',`亮點 ${i+1}：${p.t}`);b.dataset.i=i;box.appendChild(b)});
+  function pos(){const W=box.clientWidth,H=box.clientHeight,iw=img.naturalWidth||1000,ih=img.naturalHeight||750,s=Math.max(W/iw,H/ih),ox=(W-iw*s)/2,oy=(H-ih*s)/2;
+    $$('.dot',box).forEach(b=>{const p=P[b.dataset.i];b.style.left=(ox+p.x/100*iw*s)+'px';b.style.top=(oy+p.y/100*ih*s)+'px'})}
+  let on=-1;box.addEventListener('click',e=>{const b=e.target.closest('.dot');if(!b)return;const i=+b.dataset.i;
+    $$('.dot',box).forEach(x=>x.setAttribute('aria-pressed','false'));laser.classList.remove('on');tip.classList.remove('on');
+    if(on===i){on=-1;return}on=i;b.setAttribute('aria-pressed','true');const W=box.clientWidth,bx=b.offsetLeft,by=b.offsetTop,tw=Math.min(320,W*.7);
+    const right=bx+40+tw<W;const tx=right?bx+40:Math.max(10,bx-40-tw);
+    laser.style.top=by+'px';laser.style.left=(right?bx+22:tx+tw)+'px';laser.style.width=Math.max(0,right?tx-bx-22:bx-22-(tx+tw))+'px';
+    tip.style.left=tx+'px';tip.style.top=Math.min(Math.max(10,by-40),box.clientHeight-140)+'px';tip.innerHTML=`<b>${P[i].t}</b>${P[i].d}`;
+    requestAnimationFrame(()=>{laser.classList.add('on');setTimeout(()=>tip.classList.add('on'),160)})});
+  img.complete?pos():img.addEventListener('load',pos);addEventListener('resize',pos);pos();})();
+
+/* ⑱ 會自己轉的模型圖 */
+(function(){const S=[['看懂','先把工作流程拆出來，看哪一段值得自動化。'],['拆解','把模糊的需求拆成目標、資料、規則、輸出。'],['讓 AI 接','挑工具：GAS／Claude／Claude Code／n8n，串起來。'],['驗收＋重跑','跑得起來、能改、能重複用，才算完成。']];
+  const g=$('#segs'),R=250,r=100;let h='';
+  S.forEach((s,i)=>{const a0=(i*90-135)*Math.PI/180,a1=((i+1)*90-135)*Math.PI/180,p=(a,rr)=>`${(Math.cos(a)*rr).toFixed(1)} ${(Math.sin(a)*rr).toFixed(1)}`;
+    const am=(a0+a1)/2;h+=`<path class="seg" tabindex="0" data-i="${i}" d="M${p(a0,r)} L${p(a0,R)} A${R} ${R} 0 0 1 ${p(a1,R)} L${p(a1,r)} A${r} ${r} 0 0 0 ${p(a0,r)}Z"><title>${s[0]}</title></path>
+    <text class="n" data-i="${i}" text-anchor="middle" x="${(Math.cos(am)*175).toFixed(1)}" y="${(Math.sin(am)*175-22).toFixed(1)}">0${i+1}</text><text data-i="${i}" text-anchor="middle" x="${(Math.cos(am)*175).toFixed(1)}" y="${(Math.sin(am)*175+16).toFixed(1)}">${s[0]}</text>`});
+  g.innerHTML=h;const card=$('#mcard'),tabs=$$('.msteps button');let cur=0,timer=0,auto=!RM;
+  function set(i){cur=i;$$('[data-i]',g).forEach(e=>e.classList.toggle('on',+e.dataset.i===i));tabs.forEach((t,j)=>t.setAttribute('aria-selected',j===i));
+    card.innerHTML=`<span class="k">STEP 0${i+1}</span><h3>${S[i][0]}</h3><p>${S[i][1]}</p><i class="prog ${auto?'':'stop'}"></i>`}
+  function stop(){auto=false;clearInterval(timer);const p=$('.prog',card);if(p)p.classList.add('stop')}
+  set(0);
+  g.addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(t){stop();set(+t.dataset.i)}});
+  g.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.i){e.preventDefault();stop();set(+e.target.dataset.i)}});
+  if(matchMedia('(hover:hover)').matches) g.addEventListener('mouseover',e=>{const t=e.target.closest('path.seg');if(t){stop();set(+t.dataset.i)}});
+  tabs.forEach((t,i)=>t.onclick=()=>{stop();set(i)});
+  if(!RM) new IntersectionObserver(es=>{clearInterval(timer);if(es[0].isIntersecting&&auto)timer=setInterval(()=>set((cur+1)%4),4000)},{threshold:.3}).observe($('#wheel'));})();
+
+/* ⑲ 段落導覽小圓點＋回到頂端 */
+(function(){const secs=$$('main section[data-nav]'),dots=$('#dots');
+  dots.innerHTML=secs.map(s=>`<a href="#${s.id}" aria-label="${s.dataset.nav}"><span>${s.dataset.nav}</span></a>`).join('');const ds=$$('a',dots),tt=$('#totop');
+  function upd(){let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)k=i});ds.forEach((d,i)=>d.classList.toggle('on',i===k));tt.classList.toggle('on',scrollY>500)}
+  addEventListener('scroll',upd,{passive:true});upd();tt.onclick=()=>scrollTo({top:0,behavior:RM?'auto':'smooth'});})();
+
+/* ㊿ 呼吸光圈按鈕的說明小框 */
+(function(){const b=$('#breath'),tip=$('#breathTip');let shown=false;
+  new IntersectionObserver(es=>{if(es[0].intersectionRatio>=.9&&!shown){shown=true;setTimeout(()=>{tip.classList.add('on');setTimeout(()=>tip.classList.remove('on'),3000)},1200)}},{threshold:.9}).observe(b)})();
+
+/* ⑤ 簡報筆模式 */
+(function(){const stops=()=>$$('main > section').filter(s=>!s.classList.contains('band')).map(s=>s.getBoundingClientRect().top+scrollY-($('.hd').offsetHeight));
+  let busy=false;
+  function to(y){if(RM){scrollTo(0,y);return}busy=true;const y0=scrollY,d=Math.min(1600,Math.max(600,Math.abs(y-y0)*.6)),t0=performance.now(),e=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+    (function f(t){const k=Math.min(1,(t-t0)/d);scrollTo(0,y0+(y-y0)*e(k));if(k<1)requestAnimationFrame(f);else busy=false})(t0)}
+  function step(dir){const s=stops(),y=scrollY+2;let tgt=dir>0?s.find(v=>v>y+4):[...s].reverse().find(v=>v<y-4);if(tgt===undefined)tgt=dir>0?document.body.scrollHeight:0;to(tgt)}
+  $('#pNext').onclick=()=>step(1);$('#pPrev').onclick=()=>step(-1);
+  addEventListener('keydown',e=>{if(busy||e.target.closest('input,textarea,button,[contenteditable]')||e.altKey||e.ctrlKey||e.metaKey)return;
+    if(['ArrowDown','PageDown'].includes(e.key)||(e.key===' '&&!e.shiftKey)){e.preventDefault();step(1)}else if(['ArrowUp','PageUp'].includes(e.key)||(e.key===' '&&e.shiftKey)){e.preventDefault();step(-1)}});})();
+
+/* ㊼ 重特效共用：看不到就停、手機降規格 */
+function fxLoop(canvas,draw,opts={}){
+  const ctx=canvas.getContext('2d'),DPR=Math.min(2,devicePixelRatio||1);let vis=false,raf=0,frame=0,W=0,H=0;
+  const slow=innerWidth<=768||(navigator.connection&&(navigator.connection.saveData||/2g/.test(navigator.connection.effectiveType||'')));
+  function size(){W=canvas.clientWidth;H=canvas.clientHeight;canvas.width=W*DPR;canvas.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);opts.onResize&&opts.onResize(W,H)}
+  function tick(t){raf=0;if(!vis||document.hidden||$('#nav.open'))return schedule();frame++;if(!(slow&&frame%2))draw(ctx,W,H,t);schedule()}
+  function schedule(){if(!raf&&vis&&!RM)raf=requestAnimationFrame(tick)}
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){schedule()}else if(raf){cancelAnimationFrame(raf);raf=0}},{rootMargin:'100px 0px'}).observe(canvas);
+  document.addEventListener('visibilitychange',schedule);addEventListener('resize',size);size();
+  if(RM){draw(ctx,W,H,0);canvas.parentNode.addEventListener('mousemove',()=>draw(ctx,W,H,performance.now()))}
+  return {get W(){return W},get H(){return H}};
+}
+
+/* ㊷ 游標推開的粒子場（首屏） */
+(function(){const cv=$('#fxField'),hero=$('.hero');let pts=[],mx=null,my=null,cx=0,cy=0;
+  const cols=[[30,74,58],[178,58,90],[201,150,46]];
+  const ss=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+  function build(W,H){pts=[];const many=innerWidth>768&&!RM;const gap=many?Math.sqrt(W*H/2400):Math.sqrt(W*H/100);
+    for(let y=gap/2;y<H;y+=gap)for(let x=gap/2;x<W;x+=gap)pts.push({x:x+(Math.random()-.5)*.7*gap,y:y+(Math.random()-.5)*.7*gap,s:0,ox:0,oy:0});cx=W*.7;cy=H*.5}
+  hero.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});hero.addEventListener('pointerleave',()=>{mx=null});
+  fxLoop(cv,(c,W,H,tm)=>{const t=tm/1000,m=Math.min(W,H);let gx,gy,k;
+    if(mx===null){gx=W*.66+Math.sin(t*.66)*W*.2;gy=H*.5+Math.sin(t*.75)*H*.1;k=.01}else{gx=mx;gy=my;k=.045}
+    cx+=(gx-cx)*k;cy+=(gy-cy)*k;const R=m*(.30+Math.sin(t)*.04+Math.cos(3*t)*.025),w=m*.16;c.clearRect(0,0,W,H);
+    for(const p of pts){const dx=p.x-cx,dy=p.y-cy,d=Math.hypot(dx,dy)||1;const band=Math.pow(ss(R-2*w,R,d)-ss(R,R+w,d),2),inn=ss(R+.07*m,R,d)*.4;
+      const nz=(Math.sin(p.x*.017+t)+Math.sin(p.y*.023-t*1.3)+Math.sin((p.x+p.y)*.011+t*.7))/3;
+      const tgt=.06+nz*.05+band*1.4+inn*.35;p.s+=(tgt-p.s)*.2;const push=Math.pow(band,.75)*.09*m;p.ox+=(dx/d*push-p.ox)*.2;p.oy+=(dy/d*push-p.oy)*.2;
+      if(p.s<.12)continue;const ang=Math.atan2(dy,dx)+nz*.5,len=Math.min(14,p.s*7);const ci=nz<-.2?0:nz<.25?1:2,co=cols[ci];
+      c.strokeStyle=`rgba(${co[0]},${co[1]},${co[2]},${Math.min(.85,p.s*.6)})`;c.lineWidth=2.4;c.lineCap='round';
+      const x=p.x+p.ox,y=p.y+p.oy;c.beginPath();c.moveTo(x-Math.cos(ang)*len/2,y-Math.sin(ang)*len/2);c.lineTo(x+Math.cos(ang)*len/2,y+Math.sin(ang)*len/2);c.stroke()}
+  },{onResize:build});})();
+
+/* ㊸ 粒子變形成圖案（滑過工具清單才換圖） */
+(function(){const wrap=$('#morph'),cv=$('canvas',wrap),items=$$('#tlist li');const GLY=['MCP','</>','規則','🔒'];
+  let shapes=[],P=[],target=-1,built=false;
+  function sample(txt,W,H){const o=document.createElement('canvas');o.width=120;o.height=120;const c=o.getContext('2d');c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';
+    if(txt==='🔒'){c.lineWidth=12;c.strokeStyle='#fff';c.beginPath();c.arc(60,48,20,Math.PI,0);c.stroke();c.fillRect(30,52,60,44)}
+    else{c.font=`900 ${txt.length>2?44:56}px "Noto Sans TC",sans-serif`;c.fillText(txt,60,62)}
+    const d=c.getImageData(0,0,120,120).data,out=[];for(let y=0;y<120;y+=3)for(let x=0;x<120;x+=3)if(d[(y*120+x)*4]>128)out.push([x/120*W*.8+W*.1,y/120*H*.8+H*.1]);return out}
+  function build(W,H){shapes=GLY.map(g=>sample(g,W,H));const N=innerWidth>768?700:350;P=Array.from({length:N},()=>({x:Math.random()*W,y:Math.random()*H,tx:Math.random()*W,ty:Math.random()*H}));built=true}
+  function setT(i){target=i;const W=cv.clientWidth,H=cv.clientHeight;items.forEach((it,j)=>it.classList.toggle('on',j===i));
+    P.forEach((p,k)=>{if(i<0){p.tx=Math.random()*W;p.ty=Math.random()*H}else{const s=shapes[i][k%shapes[i].length];p.tx=s[0]+(Math.random()-.5)*2;p.ty=s[1]+(Math.random()-.5)*2}})}
+  let lastAct=0;['pointerdown','scroll'].forEach(ev=>addEventListener(ev,()=>lastAct=performance.now(),{passive:true}));
+  function init(){if(performance.now()-lastAct<600){return setTimeout(init,400)}fxLoop(cv,(c,W,H)=>{c.clearRect(0,0,W,H);c.fillStyle='#F1C27D';
+      for(const p of P){p.x+=(p.tx-p.x)*.08;p.y+=(p.ty-p.y)*.08;c.fillRect(p.x,p.y,2.2,2.2)}},{onResize:(W,H)=>{build(W,H);setT(target<0?0:target)}});setT(0)}
+  (window.requestIdleCallback||setTimeout)(init);
+  items.forEach((it,i)=>{it.addEventListener('mouseenter',()=>built&&setT(i));it.addEventListener('focus',()=>built&&setT(i))});
+  $('#tlist').addEventListener('mouseleave',()=>built&&setT(-1));})();
+
+/* ⑳ 深色聯絡區：等高線細線動畫 */
+(function(){const cv=$('#fxContour');let sd=7;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280;let C=[];
+  fxLoop(cv,(c,W,H,tm)=>{const t=tm/1000;c.clearRect(0,0,W,H);c.lineWidth=1;
+    C.forEach((g,gi)=>{for(let i=0;i<20;i++){const delay=i*.09,p=Math.min(1,Math.max(0,(t-delay)/1.8));if(!p)continue;const r=g.r0+i*g.step+Math.sin(t*.6+i*.4)*3;
+      c.strokeStyle=`rgba(241,194,125,${.12+.25*(1-i/20)})`;c.beginPath();c.arc(g.x,g.y,r,g.a,g.a+Math.PI*1.6*p);c.stroke()}})
+  },{onResize:(W,H)=>{sd=7;C=[{x:W*.88,y:H*.18,r0:30,step:22,a:rnd()*6},{x:W*.08,y:H*.92,r0:40,step:26,a:rnd()*6}]}});})();
+
+/* 不斷詞＋不留孤字（㉑；大樹 nw.js） */
+(function () {
+  var PAT = /\d{4}\/\d{1,2}(?:\/\d{1,2})?|(?:全球|全台|全國|亞洲|亞太)?第\s?\d+\s?(?:名|屆|期|位|次|梯)|(?:\d+\s?(?:金|銀|銅|佳作|優選|入選)\s?){2,}|\d[\d,.]*\s?(?:年代|年|月|日|位|名|家|張|間|屆|號|歲|萬|億|元|分鐘|小時|天|週|%|％|公里|公尺|個|項|場|次|人|件|本|部|座|所|期|堂|梯|席|樓|段|巷|弄)|[（(][^（）()]{1,12}[）)]|《[^《》]{1,16}》|「[^「」]{1,10}」|[A-Za-z][A-Za-z0-9.&'’\-]*(?:\s[A-Za-z0-9][A-Za-z0-9.&'’\-]*){0,3}/g;
+  var SKIP = 'script,style,noscript,textarea,input,select,code,pre,.nw,[data-no-nw],svg,canvas,#typeLine,.stat';
+  function wrapText(node) {
+    var t = node.nodeValue; PAT.lastIndex = 0; if (!PAT.test(t)) return; PAT.lastIndex = 0;
+    var f = document.createDocumentFragment(), last = 0, m;
+    while ((m = PAT.exec(t))) {
+      if (m[0].length < 2) continue;
+      f.appendChild(document.createTextNode(t.slice(last, m.index)));
+      var s = document.createElement('span'); s.className = 'nw'; s.textContent = m[0]; f.appendChild(s);
+      last = m.index + m[0].length;
+    }
+    f.appendChild(document.createTextNode(t.slice(last)));
+    node.parentNode.replaceChild(f, node);
+  }
+  var root = document.querySelector('main') || document.body;
+  root.querySelectorAll('*').forEach(function (el) {
+    if (el.closest(SKIP) || !/flex|grid/.test(getComputedStyle(el).display)) return;
+    [].slice.call(el.childNodes).forEach(function (c) {
+      if (c.nodeType === 3 && c.nodeValue.trim()) { var w0 = document.createElement('span'); c.parentNode.replaceChild(w0, c); w0.appendChild(c); }
+    });
+  });
+  var list = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+  while ((n = w.nextNode())) if (n.nodeValue.trim() && !n.parentElement.closest(SKIP)) list.push(n);
+  list.forEach(wrapText);
+  root.querySelectorAll('p,li,h1,h2,h3,h4,figcaption,dd,blockquote').forEach(function (el) {
+    if (el.closest(SKIP) || el.textContent.trim().length < 10) return;
+    var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), lastNode = null, x;
+    while ((x = tw.nextNode())) if (x.nodeValue.trim() && !x.parentElement.closest('.nw')) lastNode = x;
+    if (!lastNode) return;
+    var v = lastNode.nodeValue.replace(/\s+$/, ''), k = /[，。、；：！？」』）]$/.test(v) ? 5 : 4;
+    if (v.length <= k) return;
+    var s = document.createElement('span'); s.className = 'nw'; s.textContent = v.slice(-k);
+    lastNode.nodeValue = v.slice(0, -k); lastNode.parentNode.insertBefore(s, lastNode.nextSibling);
+  });
+  if (window.Intl && Intl.Segmenter) {
+    var st = document.createElement('style'); st.textContent = '.kz{word-break:keep-all;overflow-wrap:anywhere}'; document.head.appendChild(st);
+    var sg = new Intl.Segmenter('zh-Hant', { granularity: 'word' }), CJK = /[一-鿿]/;
+    var tw2 = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), L2 = [], q;
+    while ((q = tw2.nextNode())) if (CJK.test(q.nodeValue) && !q.parentElement.closest(SKIP + ',[aria-hidden="true"]')) L2.push(q);
+    L2.forEach(function (node) {
+      var f = document.createDocumentFragment(), prevWord = false, any = false;
+      for (var it of sg.segment(node.nodeValue)) {
+        var isW = it.isWordLike && CJK.test(it.segment);
+        if (isW && prevWord) { f.appendChild(document.createElement('wbr')); any = true; }
+        f.appendChild(document.createTextNode(it.segment)); prevWord = isW;
+      }
+      if (any) { var par = node.parentNode; par.replaceChild(f, node); par.classList.add('kz'); }
+    });
+  }
+})();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"5a5daa94978843109a8bbd7b6e9763f5","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
